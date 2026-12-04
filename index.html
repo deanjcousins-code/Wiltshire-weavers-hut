@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wiltshire Weavers Hut</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: hushed, warm, aspirational; a premium property showcase, not a listing
+   IDEA a scroll-through "tour" of the hut, one chapter per moment of a stay (dawn, coffee, inside, animals, fire)
+   PICTURE full-bleed photography per chapter; illustrated scenes stand in until Naomi's photos are dropped in
+   COLOUR white ground, deep field green bands, firelight orange accent; night theme is the same farm after dark
+   TYPE Fraunces for the voice of the place, Figtree for everything practical
+   LAYOUT full-screen hero with name in its lower corner; chapters alternate photo and text; tour strip; facts; calendar beside form */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#10150f);--ink:light-dark(#1b2119,#eef0ea);--soft:light-dark(#5b6457,#a9b2a4);--field:light-dark(#2f4a2a,#1d2d1a);--field2:light-dark(#3f6136,#2a4025);--fire:#e8742c;--fire2:light-dark(#b9521a,#f39a5c);--line:light-dark(#dfe3da,#2b3428);--panel:light-dark(#f4f6f1,#182016)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.05;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h2{font-size:clamp(32px,4.4vw,52px)}
+h3{font-size:22px;letter-spacing:-.01em}
+p{margin:0 0 1em;max-width:62ch}
+a{color:inherit}
+img{max-width:100%;display:block}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(48px,7vw,112px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.green{background:var(--field);color:#f3f5ef}
+.green .soft{color:#c9d4c3}
+.soft{color:var(--soft)}
+.nowrap{white-space:nowrap}
+
+/* top bar */
+.nav{position:fixed;inset:0 0 auto 0;z-index:20;display:flex;align-items:center;gap:20px;padding:14px max(5vw,16px);color:#fff;transition:background .3s,color .3s}
+.nav.solid{background:color-mix(in srgb,var(--bg) 94%,transparent);color:var(--ink);box-shadow:0 1px 0 var(--line);backdrop-filter:blur(8px)}
+.brand{font:600 19px Fraunces,Georgia,serif;text-decoration:none;margin-right:auto}
+.nav a.l{text-decoration:none;font-size:15px;font-weight:500}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;border-radius:999px;border:0;background:var(--fire);color:#1a0f07;font:700 16px Figtree,sans-serif;text-decoration:none;cursor:pointer}
+.btn:hover{background:#f08a47}
+.btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.day:focus-visible{outline:3px solid var(--fire);outline-offset:2px}
+@media(max-width:760px){.nav a.l{display:none}}
+
+/* photo slots: real photo sits over the illustrated stand-in */
+.ph{position:relative;overflow:hidden;background:var(--field2)}
+.ph>svg{position:absolute;inset:0;width:100%;height:100%}
+.ph>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ph .tag{position:absolute;right:12px;bottom:12px;z-index:2;background:rgba(0,0,0,.55);color:#fff;font-size:13px;padding:4px 10px;border-radius:6px}
+.ph.has-photo .tag{display:none}
+
+/* hero */
+.hero{position:relative;min-height:min(100svh,980px);display:grid;align-items:end;color:#fff}
+.hero .ph{position:absolute;inset:0}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(10,16,8,.88),rgba(10,16,8,.5) 55%,rgba(10,16,8,.3));pointer-events:none}
+.hero .in{position:relative;z-index:3;padding:0 max(5vw,16px) clamp(40px,7vw,88px);max-width:1240px;width:100%;margin:0 auto}
+.hero h1{font-size:clamp(44px,7.4vw,96px);max-width:12ch}
+.hero p{font-size:clamp(17px,1.6vw,20px);max-width:44ch;margin:18px 0 26px;color:#eef2e9}
+.stats{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:28px;font-size:15px;color:#e1e8dc}
+.stats b{display:block;font:600 26px Fraunces,Georgia,serif;color:#fff}
+
+/* chapters */
+.ch{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center}
+.ch.flip{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr)}
+.ch.flip .ph{order:2}
+.ch .ph{aspect-ratio:4/3.2;border-radius:6px}
+.num{font:600 15px Figtree,sans-serif;color:var(--fire2);margin-bottom:14px}
+.green .num{color:#f6a56f}
+.ch h2{margin-bottom:18px}
+@media(max-width:820px){.ch,.ch.flip{grid-template-columns:minmax(0,1fr)}.ch.flip .ph{order:0}}
+
+/* full-bleed interlude */
+.bleed{position:relative;min-height:min(86svh,760px);display:grid;align-items:end;color:#fff}
+.bleed .ph{position:absolute;inset:0}
+.bleed::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(6,8,14,.8),transparent 60%);pointer-events:none}
+.bleed .in{position:relative;z-index:3;padding:0 max(5vw,16px) clamp(36px,6vw,72px);max-width:1240px;width:100%;margin:0 auto}
+.bleed h2{max-width:16ch;margin:0 0 14px}
+.bleed p{color:#e8ebf2}
+
+/* tour strip */
+.tourhead{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px;margin-bottom:28px}
+.arrows{display:flex;gap:10px}
+.arw{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:20px;cursor:pointer}
+.strip{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;scrollbar-width:thin}
+.card{flex:0 0 min(78vw,420px);scroll-snap-align:start;margin:0}
+.card .ph{aspect-ratio:4/5;border-radius:6px}
+.card figcaption{padding-top:12px}
+.card figcaption b{display:block;font:600 19px Fraunces,Georgia,serif}
+
+/* facts */
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:0;border-top:1px solid rgba(255,255,255,.2)}
+.fact{padding:22px 20px 22px 0;border-bottom:1px solid rgba(255,255,255,.2)}
+.fact b{display:block;font:600 20px Fraunces,Georgia,serif;margin-bottom:4px;color:#fff}
+.fact span{font-size:15px;color:#c9d4c3}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:clamp(24px,5vw,72px);align-items:start}
+@media(max-width:820px){.split{grid-template-columns:minmax(0,1fr)}}
+
+/* reviews */
+.score{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}
+.big{font:600 clamp(72px,11vw,140px)/1 Fraunces,Georgia,serif;letter-spacing:-.04em}
+.bars{display:grid;gap:10px}
+.bar{display:grid;grid-template-columns:9em minmax(0,1fr) 3em;gap:12px;align-items:center;font-size:15px}
+.bar i{display:block;height:6px;border-radius:3px;background:var(--line);overflow:hidden}
+.bar i::before{content:"";display:block;height:100%;width:var(--w);background:var(--fire)}
+.bar em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums}
+@media(max-width:600px){.score{grid-template-columns:minmax(0,1fr)}.bar{grid-template-columns:7.5em minmax(0,1fr) 2.6em}}
+
+/* location */
+.dist{list-style:none;padding:0;margin:0;display:grid;gap:0}
+.dist li{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.dist b{font-weight:500}
+
+/* booking */
+.book{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+@media(max-width:900px){.book{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:clamp(18px,3vw,28px)}
+.calhead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.calhead b{font:600 21px Fraunces,Georgia,serif}
+.months{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+@media(max-width:560px){.months{grid-template-columns:minmax(0,1fr)}.months>div+div{display:none}}
+.mname{font-weight:700;margin-bottom:8px}
+.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;text-align:center}
+.dow{font-size:13px;color:var(--soft);padding:4px 0}
+.day{min-height:40px;border:0;border-radius:6px;background:var(--bg);color:var(--ink);font:500 15px Figtree,sans-serif;cursor:pointer}
+.day:hover{outline:2px solid var(--fire)}
+.day.off{background:transparent;color:color-mix(in srgb,var(--soft) 55%,transparent);text-decoration:line-through;cursor:not-allowed;outline:0}
+.day.in,.day.out{background:var(--fire);color:#1a0f07;font-weight:700}
+.day.mid{background:color-mix(in srgb,var(--fire) 28%,var(--bg))}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:13px;color:var(--soft);margin-top:14px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:6px}
+form{display:grid;gap:16px}
+.row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media(max-width:480px){.row2{grid-template-columns:minmax(0,1fr)}}
+label{display:grid;gap:6px;font-size:15px;font-weight:500}
+input,select,textarea{font:16px Figtree,sans-serif;padding:11px 12px;border:1px solid color-mix(in srgb,var(--soft) 55%,transparent);border-radius:8px;background:var(--bg);color:var(--ink);width:100%}
+textarea{min-height:110px;resize:vertical}
+.chk{display:flex;gap:10px;align-items:center;font-weight:400}
+.chk input{width:20px;height:20px}
+.sum{font-size:15px;color:var(--soft)}
+.ok{display:none;border-left:4px solid var(--fire);padding:14px 16px;background:var(--bg);border-radius:6px}
+.ok.show{display:block}
+.note{font-size:13px;color:var(--soft);margin-top:12px}
+
+/* quotes */
+.quotes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:clamp(18px,3vw,32px);margin-top:clamp(40px,6vw,72px)}
+.q{margin:0;padding-top:20px;border-top:2px solid var(--fire)}
+.q p{font:400 19px/1.45 Fraunces,Georgia,serif;margin:0 0 12px}
+.q cite{font-style:normal;font-size:15px;color:var(--soft)}
+/* local favourites */
+.locals{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:clamp(20px,3vw,40px);margin-top:28px}
+.locals h3{padding-bottom:10px;border-bottom:2px solid var(--fire);margin-bottom:6px}
+.locals ul{list-style:none;padding:0;margin:0}
+.locals li{padding:12px 0;border-bottom:1px solid var(--line)}
+.locals li b{display:block}
+.locals li span{font-size:15px;color:var(--soft)}
+/* faq + footer */
+details{border-bottom:1px solid var(--line);padding:16px 0}
+summary{cursor:pointer;font-weight:700;list-style-position:outside}
+details p{margin:10px 0 0}
+footer{background:var(--field);color:#dfe6da;font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px}
+footer h3{color:#fff;margin-bottom:8px}
+.draft{background:#1b2119;color:#cfd6ca;font-size:13px;text-align:center;padding:10px 16px}
+
+.reveal{transition:transform 1.2s ease}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{transition:none}}
+</style>
+</head>
+<body>
+
+<nav class="nav" id="nav">
+  <a class="brand" href="#top">Wiltshire Weavers Hut</a>
+  <a class="l" href="#stay">The stay</a>
+  <a class="l" href="#tour">Tour</a>
+  <a class="l" href="#reviews">Reviews</a>
+  <a class="l" href="#find">Find us</a>
+  <a class="l" href="#local">Local tips</a>
+  <a class="btn" href="#book">Check dates</a>
+</nav>
+
+<header class="hero" id="top">
+  <div class="ph" data-photo="photos/hero.jpg" data-scene="dawn" data-label="Hut exterior with the fields"></div>
+  <div class="in">
+    <h1>A shepherd's hut on a Wiltshire farm</h1>
+    <p>Wake to views across the fields, share your morning with the sheep and alpacas, and end the day round the fire pit. Somewhere to escape to, unwind and find a little bit of countryside magic.</p>
+    <a class="btn" href="#book">Check availability</a>
+    <div class="stats">
+      <span><b>4.96</b>from 27 guest reviews</span>
+      <span><b>For two</b>one cosy double bed</span>
+      <span><b>Dogs welcome</b>with secure paddocks</span>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="band" id="stay">
+  <div class="wrap ch">
+    <div class="ph reveal" data-photo="photos/morning.jpg" data-scene="coffee" data-label="Morning view from the hut window"></div>
+    <div>
+      <div class="num">Morning</div>
+      <h2>Wake slowly, coffee in hand</h2>
+      <p>Big windows look straight out over open farmland, so the first thing you see is the field and the sky. Put the cafetière on, pull a blanket round you and watch the farm wake up. Guests often spot deer, and you may hear the owls at dusk.</p>
+      <p class="soft">The kitchenette has a single-ring hob, a 10-in-1 oven, a kettle and a cafetière: everything for a slow breakfast.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band green">
+  <div class="wrap ch flip">
+    <div class="ph reveal" data-photo="photos/animals.jpg" data-scene="animals" data-label="Sheep and alpacas in the field"></div>
+    <div>
+      <div class="num">Daytime</div>
+      <h2>Your neighbours have hooves, and feathers</h2>
+      <p>The hut sits on a working family farm on the edge of the Cotswolds. It is fenced off from the animals, but the sheep, alpacas, hens and geese are right there from the window and the deck.</p>
+      <p class="soft">Head out on foot from the door: a 4-mile circular walk to Kington Langley, or a 7.5-mile loop from Sutton Benger that passes two pubs.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap ch">
+    <div class="ph reveal" data-photo="photos/inside.jpg" data-scene="inside" data-label="Inside the hut: bed and woodburner"></div>
+    <div>
+      <div class="num">Inside</div>
+      <h2>Wood-panelled, warm and made for two</h2>
+      <p>A proper double bed with storage underneath, a wood-burning stove for chilly evenings and a compact kitchenette. Next door is your own private, heated washroom, so there is no dash across a cold field.</p>
+      <p class="soft">Starlink wifi if you need it. Most guests find they don't.</p>
+    </div>
+  </div>
+</section>
+
+<section class="bleed">
+  <div class="ph" data-photo="photos/sunset.jpg" data-scene="fire" data-label="Sunset over the field with the sheep"></div>
+  <div class="in">
+    <div class="num" style="color:#f6a56f">Evening</div>
+    <h2>Evenings round the fire pit</h2>
+    <p>Watch the sun go down over the flock from your private deck, then light the fire pit and stay out under the stars for as long as you like. Wood and kindling are provided, so just bring the marshmallows.</p>
+  </div>
+</section>
+
+<section class="band" id="tour">
+  <div class="wrap">
+    <div class="tourhead">
+      <div>
+        <h2>Tour the hut</h2>
+        <p class="soft" style="margin:12px 0 0">Every corner of your stay, from the door to the fire pit.</p>
+      </div>
+      <div class="arrows">
+        <button class="arw" id="prev" aria-label="Previous photo">&larr;</button>
+        <button class="arw" id="next" aria-label="Next photo">&rarr;</button>
+      </div>
+    </div>
+    <div class="strip" id="strip"></div>
+  </div>
+</section>
+
+<section class="bleed">
+  <div class="ph" data-photo="photos/winter.jpg" data-scene="dawn" data-label="The hut in the snow"></div>
+  <div class="in">
+    <div class="num" style="color:#f6a56f">Winter</div>
+    <h2>Just as lovely when it snows</h2>
+    <p>With the woodburner lit and a heated washroom next door, a winter break here is all fireside reading and frosty morning walks.</p>
+  </div>
+</section>
+
+<section class="band green">
+  <div class="wrap split">
+    <div>
+      <h2>Everything you need, nothing you don't</h2>
+      <p class="soft" style="margin-top:16px">Check in from 3pm and out by 10am. The lockbox code is sent before your stay, and there is private parking on the farm.</p>
+    </div>
+    <div class="facts" id="facts"></div>
+  </div>
+</section>
+
+<section class="band" id="reviews">
+  <div class="wrap score">
+    <div>
+      <div class="big">4.96</div>
+      <p class="soft" style="margin:6px 0 0">Out of 5 from 27 reviews on Airbnb.<br>Superhost and Guest favourite.</p>
+    </div>
+    <div>
+      <h2 style="margin-bottom:22px">Guests love the welcome as much as the view</h2>
+      <div class="bars" id="bars"></div>
+      <p class="note">Ratings from the Airbnb listing, December 2026.</p>
+    </div>
+  </div>
+  <div class="wrap quotes" id="quotes"></div>
+</section>
+
+<section class="band green" id="find">
+  <div class="wrap split">
+    <div>
+      <h2>Tucked away, easy to reach</h2>
+      <p class="soft" style="margin-top:16px">Sutton Benger, Wiltshire. A quiet parish in a clay valley on the edge of the Cotswolds. The full address is shared once your booking is confirmed.</p>
+      <div class="ph" style="aspect-ratio:3/2;border-radius:6px;margin-top:24px" data-photo="photos/nearby.jpg" data-scene="dawn" data-label="Castle Combe, Bath and the Cotswolds"></div>
+    </div>
+    <ul class="dist" id="dist" style="--line:rgba(255,255,255,.2)"></ul>
+  </div>
+</section>
+
+<section class="band" id="local">
+  <div class="wrap">
+    <h2 style="margin-bottom:12px">Naomi's local favourites</h2>
+    <p class="soft">Straight from the host's own guidebook: the places she sends her guests.</p>
+    <div class="locals" id="locals"></div>
+  </div>
+</section>
+
+<section class="band" id="book" style="padding-top:0">
+  <div class="wrap">
+    <h2 style="margin-bottom:12px">Check dates and request your stay</h2>
+    <p class="soft">Pick your dates, send a request, and Naomi will reply personally to confirm (usually within the hour).</p>
+    <div class="book" style="margin-top:28px">
+      <div class="panel">
+        <div class="calhead">
+          <button class="arw" id="mPrev" aria-label="Previous month">&larr;</button>
+          <b id="mTitle"></b>
+          <button class="arw" id="mNext" aria-label="Next month">&rarr;</button>
+        </div>
+        <div class="months" id="months"></div>
+        <div class="legend">
+          <span><i style="background:var(--fire)"></i>Your dates</span>
+          <span><i style="background:var(--line)"></i>Booked</span>
+        </div>
+        <p class="note" id="calnote">Sample availability for this preview. The live site reads Naomi's Airbnb calendar, so booked dates match everywhere.</p>
+      </div>
+      <div class="panel">
+        <form id="req" name="booking" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
+          <input type="hidden" name="form-name" value="booking"><p hidden><label>Leave this empty<input name="bot-field"></label></p>
+          <div class="row2">
+            <label for="fIn">Arrive<input id="fIn" name="arrive" type="date" required></label>
+            <label for="fOut">Leave<input id="fOut" name="leave" type="date" required></label>
+          </div>
+          <div class="row2">
+            <label for="fGuests">Guests<select id="fGuests" name="guests"><option>2 adults</option><option>1 adult</option></select></label>
+            <label for="fDogs">Dogs<select id="fDogs" name="dogs"><option>No dogs</option><option>1 dog</option><option>2 dogs</option></select></label>
+          </div>
+          <div class="row2">
+            <label for="fName">Your name<input id="fName" name="name" autocomplete="name" required></label>
+            <label for="fEmail">Email<input id="fEmail" name="email" type="email" autocomplete="email" required></label>
+          </div>
+          <label for="fMsg">Anything we should know?<textarea id="fMsg" name="message" placeholder="A special occasion, arrival time, or if your dog would like a paddock"></textarea></label>
+          <label class="chk" for="fField"><input id="fField" name="dog_field" value="yes" type="checkbox">I'd like a secure field for my dog</label>
+          <div class="sum" id="sum">Choose your dates on the calendar or above.</div>
+          <button class="btn" type="submit">Send booking request</button>
+          <div class="ok" id="ok" role="status"></div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap split">
+    <h2>Good to know</h2>
+    <div id="faq"></div>
+  </div>
+</section>
+</main>
+
+<footer class="band">
+  <div class="wrap">
+    <div>
+      <h3>Wiltshire Weavers Hut</h3>
+      <div>Sutton Benger, Wiltshire</div>
+    </div>
+    <div>
+      <h3>Get in touch</h3>
+      <div>Hosted by Naomi and Aaron</div>
+      <div><a href="#book">Send a booking request</a></div>
+    </div>
+    <div>
+      <h3>Also on</h3>
+      <div><a href="https://www.airbnb.co.uk/rooms/1434887419381758317">Airbnb</a></div>
+    </div>
+  </div>
+</footer>
+<div class="draft">First draft by Dean for Naomi. Photos from Naomi's Airbnb listing. Calendar shows sample dates until her Airbnb calendar link is added.</div>
+
+<script>
+{
+/* ---- Settings: the only things to change when going live ---- */
+const CONFIG = {
+  icalProxyUrl: '/.netlify/functions/availability',      // e.g. '/.netlify/functions/availability' (reads Naomi's Airbnb iCal link server-side)
+  formEndpoint: '/',      // '/' on Netlify (Netlify Forms emails each request to Naomi), or a Formspree URL
+  bookingWidget: null    // later: Smoobu / Beds24 / Lodgify embed replaces the calendar + form
+};
+
+/* ---- Illustrated stand-ins (shown until a real photo file loads) ---- */
+const hill = (y, c, amp, seed) => { let d = `M0 ${y}`; for (let x = 0; x <= 1600; x += 200) d += ` Q${x + 100} ${y - amp * Math.sin((x + seed) / 260)} ${x + 200} ${y}`; return `<path d="${d} V900 H0Z" fill="${c}"/>`; };
+const sheep = (x, y, s) => `<g transform="translate(${x} ${y}) scale(${s})"><ellipse cx="0" cy="0" rx="34" ry="22" fill="#f4f1ea"/><circle cx="-18" cy="-12" r="14" fill="#f4f1ea"/><circle cx="14" cy="-14" r="15" fill="#f4f1ea"/><ellipse cx="38" cy="-6" rx="11" ry="9" fill="#2b2a28"/><rect x="-20" y="16" width="6" height="18" fill="#2b2a28"/><rect x="16" y="16" width="6" height="18" fill="#2b2a28"/></g>`;
+const alpaca = (x, y, s, c) => `<g transform="translate(${x} ${y}) scale(${s})"><ellipse cx="0" cy="0" rx="40" ry="24" fill="${c}"/><rect x="24" y="-70" width="20" height="70" rx="10" fill="${c}"/><ellipse cx="40" cy="-74" rx="16" ry="12" fill="${c}"/><path d="M30 -86 l4 -12 l6 12 M42 -86 l4 -12 l6 12" fill="${c}"/><circle cx="46" cy="-76" r="2.4" fill="#222"/><rect x="-28" y="18" width="9" height="36" rx="4" fill="${c}"/><rect x="20" y="18" width="9" height="36" rx="4" fill="${c}"/></g>`;
+const hut = (x, y, s) => `<g transform="translate(${x} ${y}) scale(${s})"><path d="M-130 -40 Q0 -150 130 -40 Z" fill="#3a3f45"/><rect x="-120" y="-60" width="240" height="120" rx="6" fill="#6b4a32"/><g stroke="#5a3d29" stroke-width="3">${[...Array(9)].map((_, i) => `<line x1="-120" x2="120" y1="${-48 + i * 13}" y2="${-48 + i * 13}"/>`).join('')}</g><rect x="-80" y="-34" width="60" height="42" fill="#ffd79a"/><rect x="38" y="-40" width="44" height="100" fill="#3b2a1d"/><circle cx="-90" cy="80" r="22" fill="#2a2a2a"/><circle cx="90" cy="80" r="22" fill="#2a2a2a"/><path d="M60 -110 v-30 h14 v38" fill="#2e2e2e"/></g>`;
+const SCENES = {
+  dawn: () => `<defs><linearGradient id="sk1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6c79a"/><stop offset="1" stop-color="#fbe8cf"/></linearGradient></defs><rect width="1600" height="900" fill="url(#sk1)"/><circle cx="1180" cy="360" r="80" fill="#fff3dc"/>${hill(470, '#b9c79c', 50, 0)}${hill(560, '#8fa56f', 60, 90)}${hill(660, '#5f7c45', 40, 40)}${hut(520, 640, 1.25)}${sheep(980, 760, 1)}${sheep(1120, 790, .9)}${hill(820, '#3f5a2e', 25, 10)}`,
+  coffee: () => `<rect width="1600" height="900" fill="#cfe0ea"/>${hill(470, '#a9bd8a', 40, 0)}${hill(560, '#7d9a5c', 50, 70)}${sheep(900, 600, .9)}${sheep(1040, 640, .7)}<path d="M0 0H1600V900H0Z M180 110H1420V700H180Z" fill-rule="evenodd" fill="#7a5539"/><rect x="790" y="110" width="20" height="590" fill="#7a5539"/><rect x="0" y="700" width="1600" height="200" fill="#5c3f2a"/><g transform="translate(620 600)"><rect x="0" y="0" width="120" height="130" rx="14" fill="#efe9df"/><path d="M120 30 q50 0 50 40 q0 40 -50 40" stroke="#efe9df" stroke-width="16" fill="none"/><path d="M30 -20 q15 -30 0 -60 M70 -20 q15 -30 0 -60" stroke="#fff" stroke-width="6" fill="none" opacity=".7"/></g>`,
+  inside: () => `<rect width="1600" height="900" fill="#a8774e"/><g stroke="#8f6340" stroke-width="4">${[...Array(18)].map((_, i) => `<line x1="${i * 92}" x2="${i * 92}" y1="0" y2="900"/>`).join('')}</g><rect x="200" y="160" width="420" height="260" fill="#d7e6ee"/>${'' }<rect x="200" y="330" width="420" height="90" fill="#88a466"/><rect x="200" y="160" width="420" height="260" fill="none" stroke="#5c3f2a" stroke-width="18"/><rect x="120" y="540" width="760" height="220" rx="16" fill="#f3efe7"/><rect x="120" y="500" width="760" height="70" rx="20" fill="#d9cdb9"/><rect x="160" y="470" width="190" height="70" rx="30" fill="#fff"/><rect x="380" y="470" width="190" height="70" rx="30" fill="#fff"/><rect x="520" y="560" width="360" height="200" fill="#5f7c45"/><rect x="120" y="760" width="760" height="140" fill="#6b4a32"/><g transform="translate(1180 420)"><rect x="-20" y="-420" width="40" height="300" fill="#2b2b2b"/><rect x="-110" y="-130" width="220" height="250" rx="12" fill="#2b2b2b"/><rect x="-70" y="-60" width="140" height="120" rx="8" fill="#e8742c"/><path d="M-40 50 q20 -80 40 -40 q20 -60 40 40Z" fill="#ffd36b"/><rect x="-130" y="120" width="260" height="30" fill="#4a4a4a"/></g><rect y="870" width="1600" height="30" fill="#4b3322"/>`,
+  fire: () => `<defs><radialGradient id="gl" cx=".5" cy=".75" r=".5"><stop offset="0" stop-color="#ff9a4a" stop-opacity=".55"/><stop offset="1" stop-color="#ff9a4a" stop-opacity="0"/></radialGradient></defs><rect width="1600" height="900" fill="#141a2c"/>${[...Array(70)].map((_, i) => { const x = (i * 9301 + 49297) % 1600, y = (i * 233 + 71) % 420; return `<circle cx="${x}" cy="${y}" r="${1 + i % 3}" fill="#fff" opacity="${.4 + (i % 5) / 10}"/>`; }).join('')}${hill(560, '#1f2a24', 40, 0)}${hill(640, '#18221b', 30, 80)}${hut(1260, 600, .8)}<rect y="700" width="1600" height="200" fill="#3a2c22"/><rect width="1600" height="900" fill="url(#gl)"/><g transform="translate(760 720)"><ellipse cx="0" cy="20" rx="170" ry="40" fill="#5b5550"/><ellipse cx="0" cy="8" rx="130" ry="26" fill="#2a2522"/><path d="M-70 10 q30 -150 70 -70 q25 -110 70 70Z" fill="#e8742c"/><path d="M-35 10 q20 -90 40 -40 q20 -60 35 40Z" fill="#ffd36b"/></g>`,
+  animals: () => `<rect width="1600" height="900" fill="#cfe3ea"/>${hill(420, '#b4c79a', 40, 0)}${hill(520, '#8aa765', 50, 60)}<path d="M0 560 H1600" stroke="#6b4a32" stroke-width="6"/>${[...Array(17)].map((_, i) => `<rect x="${i * 100}" y="520" width="10" height="80" fill="#6b4a32"/>`).join('')}${hill(640, '#6e8f4e', 30, 30)}${alpaca(520, 700, 1.6, '#e9dcc4')}${alpaca(860, 690, 1.4, '#8a6a4f')}${sheep(1180, 770, 1.3)}${sheep(1360, 740, 1)}${sheep(300, 800, 1.1)}`,
+  wash: () => `<rect width="1600" height="900" fill="#e9eef0"/><g stroke="#d3dadd" stroke-width="3">${[...Array(18)].map((_, i) => `<line x1="0" x2="1600" y1="${i * 52}" y2="${i * 52}"/>`).join('')}</g><rect x="980" y="140" width="360" height="620" fill="#cfdde3" stroke="#9fb3bb" stroke-width="10"/><circle cx="1160" cy="210" r="40" fill="#9fb3bb"/><rect x="300" y="420" width="380" height="70" rx="10" fill="#fff"/><rect x="360" y="490" width="260" height="270" fill="#f6f6f4"/><rect x="380" y="180" width="220" height="200" rx="110" fill="#d7e6ee" stroke="#8f6340" stroke-width="10"/><rect y="760" width="1600" height="140" fill="#8f6340"/>`
+};
+const scenes = Object.keys(SCENES);
+const fill = el => {
+  const sc = SCENES[el.dataset.scene] ? el.dataset.scene : 'dawn';
+  el.innerHTML = `<svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${SCENES[sc]().replace(/id="(\w+)"/g, (m, a) => `id="${a}${fill.n}"`).replace(/url\(#(\w+)\)/g, (m, a) => `url(#${a}${fill.n})`)}</svg><span class="tag">Photo to add: ${el.dataset.label}</span>`;
+  fill.n++;
+  if (el.dataset.photo) {
+    const img = new Image();
+    img.alt = el.dataset.label;
+    img.onload = () => { el.appendChild(img); el.classList.add('has-photo'); };
+    img.src = el.dataset.photo;
+  }
+};
+fill.n = 0;
+
+/* ---- Tour strip ---- */
+const TOUR = [
+  ['dawn', 'photos/tour-outside.jpg', 'Your hut', 'Snug on its wheels, with views on every side'],
+  ['dawn', 'photos/tour-walkway.jpg', 'The way in', 'A rope-lined walkway through the hedgerow'],
+  ['inside', 'photos/tour-hut.jpg', 'The hut', 'Oak floors, a woodburner and a view at the end'],
+  ['inside', 'photos/tour-bed.jpg', 'The bed', 'A proper double, with storage underneath'],
+  ['coffee', 'photos/tour-kitchen.jpg', 'The kitchenette', 'Hob, 10-in-1 oven, kettle and cafeti&egrave;re'],
+  ['inside', 'photos/tour-table.jpg', 'Supper for two', 'A little table by the window, sheepskins included'],
+  ['inside', 'photos/tour-room.jpg', 'Cosy, not cramped', 'Everything within reach, nothing in the way'],
+  ['dawn', 'photos/tour-deck.jpg', 'The deck', 'Your own seating, parasol and fire pit area'],
+  ['wash', 'photos/tour-washroom-door.jpg', 'Your washroom', 'Private and heated, a few steps from the hut'],
+  ['wash', 'photos/tour-shower.jpg', 'The shower', 'Hot, powerful and all yours'],
+  ['fire', 'photos/tour-patio.jpg', 'The fire pit', 'Lit and ready, with wood and kindling provided'],
+  ['dawn', 'photos/tour-view.jpg', 'The view', 'Open fields and grazing sheep, right outside'],
+  ['animals', 'photos/tour-alpacas.jpg', 'The alpacas', 'Curious, fluffy and very photogenic'],
+  ['animals', 'photos/tour-hens.jpg', 'The hens', 'Part of the welcome committee'],
+  ['animals', 'photos/tour-geese.jpg', 'The geese', 'The farm&rsquo;s self-appointed security']
+];
+const strip = document.getElementById('strip');
+strip.innerHTML = TOUR.map(([s, p, t, c]) => `<figure class="card"><div class="ph" data-scene="${s}" data-photo="${p}" data-label="${t}"></div><figcaption><b>${t}</b><span class="soft">${c}</span></figcaption></figure>`).join('');
+document.querySelectorAll('.ph').forEach(fill);
+const step = d => strip.scrollBy({ left: d * (strip.querySelector('.card').offsetWidth + 18), behavior: 'smooth' });
+document.getElementById('prev').onclick = () => step(-1);
+document.getElementById('next').onclick = () => step(1);
+strip.tabIndex = 0;
+strip.addEventListener('keydown', e => { if (e.key === 'ArrowRight') step(1); if (e.key === 'ArrowLeft') step(-1); });
+
+/* ---- Facts, ratings, distances, FAQ ---- */
+const FACTS = [['Sleeps 2', 'One double bed'], ['Private washroom', 'Heated, next to the hut'], ['Woodburner', 'Plus a stone fire pit outside'], ['Dogs welcome', 'Secure paddocks on request'], ['Starlink wifi', 'Fast, if you need it'], ['Self check-in', 'From 3pm, out by 10am'], ['Free parking', 'Private, on the farm'], ['Bike and gear storage', 'In the farm barns']];
+document.getElementById('facts').innerHTML = FACTS.map(([a, b]) => `<div class="fact"><b>${a}</b><span>${b}</span></div>`).join('');
+const RATINGS = [['Check-in', 5.0], ['Communication', 5.0], ['Cleanliness', 4.9], ['Accuracy', 4.9], ['Location', 4.9], ['Value', 4.9]];
+document.getElementById('bars').innerHTML = RATINGS.map(([a, v]) => `<div class="bar"><span>${a}</span><i style="--w:${v / 5 * 100}%"></i><em>${v.toFixed(1)}</em></div>`).join('');
+const QUOTES = [
+  ['I loved sitting outside with my morning coffee, surrounded by nature, and my little spaniel Lily was in her element watching all the farm animals.', 'Natasha', 'September 2026'],
+  ['When we arrived a lovely lady called Jane came and lit the fire for us. The hut was spotless and so cosy. We loved looking out the big window into the field and seeing the sheep.', 'Mia', 'November 2026'],
+  ['We loved how peaceful surroundings are, and still you can easily explore the villages of Cotswolds by car. Host was really friendly and even brought us a pitcher of milk to say hello &amp; welcome!', 'Nikolina', 'November 2026'],
+  ['On arrival, the hut was clean and tidy, with the fire freshly lit so it made for a cosy welcome. Both the animals and humans were a delight.', 'Gemma', 'November 2026'],
+  ['Naomi was a lovely host and helped us store our bikes in the storm. The place was lovely and cosy, really close to some good local pubs and walks.', 'Lucy', 'October 2026'],
+  ['The area around the BnB is amazing and so serene! All round 5 stars! Would love to return in future.', 'Joseph', 'September 2026']
+];
+document.getElementById('quotes').innerHTML = QUOTES.map(([t, n, d]) => `<blockquote class="q"><p>&ldquo;${t}&rdquo;</p><cite>${n}, ${d}, on Airbnb</cite></blockquote>`).join('');
+const LOCALS = [
+  ['Days out', [
+    ['Castle Combe', 'Often called the prettiest village in England. Naomi\u2019s tip: a glass of fizz by the weir at The Manor House.'],
+    ['Lacock', 'Medieval streets you\u2019ll know from Downton Abbey and Harry Potter, with a deli for a picnic in the abbey grounds.'],
+    ['Bath and the Roman Baths', 'Nearly 2,000 years of history, about 30 minutes away.'],
+    ['Westonbirt Arboretum', 'Miles of woodland trails, spectacular in autumn.'],
+    ['Cirencester and Tetbury', 'Cotswold market towns. Coffee lovers: Naomi swears by Jacks and Rave in Cirencester.']
+  ]],
+  ['Pubs', [
+    ['The Wellesley Arms', 'Known locally as the Welly, walkable from the hut. Horse-trailer pizzas and steak nights.'],
+    ['The Somerford Arms', 'In Naomi\u2019s opinion, the best Sunday roast in the area. Book ahead at weekends.'],
+    ['The Langley Tap', 'A friendly village pub with local ales, in Kington Langley on the 4-mile walk from the farm.'],
+    ['Flying Monk Taproom', 'Award-winning beer brewed in a Cotswold stone barn near Malmesbury.']
+  ]],
+  ['Farm shops', [
+    ['Allington Farm Shop', 'Local produce and a caf\u00e9 for breakfast, cake or supplies for the hut.'],
+    ['Burton Farm Shop', 'Just outside Chippenham: artisan food, picnic supplies and coffee.']
+  ]]
+];
+document.getElementById('locals').innerHTML = LOCALS.map(([h, xs]) => `<div><h3>${h}</h3><ul>${xs.map(([a, b]) => `<li><b>${a}</b><span>${b}</span></li>`).join('')}</ul></div>`).join('');
+const DIST = [['M4, junction 16', 'about 5 min'], ['Chippenham', 'about 10 min'], ['Castle Combe', 'about 15 min'], ['Bath', 'about 30 min'], ['Cirencester and the Cotswolds', 'about 30 min'], ['Kington Langley walk', '4-mile circular']];
+document.getElementById('dist').innerHTML = DIST.map(([a, b]) => `<li><b>${a}</b><span class="nowrap">${b}</span></li>`).join('');
+const FAQ = [
+  ['How do I check in?', 'Self check-in with a lockbox. Naomi sends the code before you arrive, along with directions to the hut.'],
+  ['Can I bring my dog?', 'Yes. Let Naomi know in your request if you would like a secure field, as the livestock may need moving first.'],
+  ['Is there a bathroom?', 'Yes: a private, heated washroom right next to the hut, for your use only.'],
+  ['Is it suitable in winter?', 'The wood-burning stove keeps the hut warm, and the washroom is heated. Winter stays by the fire are a favourite.'],
+  ['How does booking work?', 'Send a request with your dates. Naomi checks and replies personally to confirm, then sends payment details. Nothing is charged until she confirms.']
+];
+document.getElementById('faq').innerHTML = FAQ.map(([q, a], i) => `<details${i ? '' : ' open'}><summary>${q}</summary><p>${a}</p></details>`).join('');
+
+/* ---- Nav ---- */
+const nav = document.getElementById('nav');
+const onScroll = () => nav.classList.toggle('solid', scrollY > innerHeight * .6);
+addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+/* ---- Availability calendar ---- */
+const pad = n => String(n).padStart(2, '0');
+const iso = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+const parse = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
+const today = new Date(); today.setHours(0, 0, 0, 0);
+let booked = new Set();
+const sampleBooked = () => { /* sample: a few stays over the next months */
+  const s = new Set(), base = new Date(today);
+  [[3, 3], [9, 2], [15, 4], [24, 2], [31, 3], [40, 5], [52, 2], [58, 3]].forEach(([o, n]) => { for (let i = 0; i < n; i++) { const d = new Date(base); d.setDate(d.getDate() + o + i); s.add(iso(d)); } });
+  return s;
+};
+const loadAvailability = async () => {
+  if (!CONFIG.icalProxyUrl) { booked = sampleBooked(); return; }
+  try { const r = await fetch(CONFIG.icalProxyUrl); if (!r.ok) throw new Error(r.status); const j = await r.json(); booked = new Set(j.booked || []); document.getElementById('calnote').textContent = 'Live availability from Naomi\'s calendar.'; }
+  catch (e) { booked = new Set(); document.getElementById('calnote').textContent = 'Pick the dates you would like and Naomi will confirm they are free.'; }
+};
+let view = new Date(today.getFullYear(), today.getMonth(), 1);
+let ci = null, co = null;
+const MN = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const monthHTML = m => {
+  const first = new Date(m.getFullYear(), m.getMonth(), 1), days = new Date(m.getFullYear(), m.getMonth() + 1, 0).getDate();
+  const lead = (first.getDay() + 6) % 7;
+  let h = `<div><div class="mname">${MN[m.getMonth()]} ${m.getFullYear()}</div><div class="grid">${['M', 'T', 'W', 'T', 'F', 'S', 'S'].map(d => `<div class="dow">${d}</div>`).join('')}`;
+  for (let i = 0; i < lead; i++) h += '<div></div>';
+  for (let d = 1; d <= days; d++) {
+    const dt = new Date(m.getFullYear(), m.getMonth(), d), k = iso(dt);
+    let c = 'day';
+    if (dt < today || booked.has(k)) c += ' off';
+    if (ci && k === ci) c += ' in'; else if (co && k === co) c += ' out'; else if (ci && co && k > ci && k < co) c += ' mid';
+    h += `<button type="button" class="${c}" data-d="${k}" aria-label="${d} ${MN[m.getMonth()]}">${d}</button>`;
+  }
+  return h + '</div></div>';
+};
+const fIn = document.getElementById('fIn'), fOut = document.getElementById('fOut'), sum = document.getElementById('sum');
+const nights = () => ci && co ? Math.round((parse(co) - parse(ci)) / 864e5) : 0;
+const clash = (a, b) => { for (let d = parse(a); d < parse(b); d.setDate(d.getDate() + 1)) if (booked.has(iso(d))) return true; return false; };
+const render = () => {
+  const m2 = new Date(view.getFullYear(), view.getMonth() + 1, 1);
+  document.getElementById('months').innerHTML = monthHTML(view) + monthHTML(m2);
+  document.getElementById('mTitle').textContent = 'Availability';
+  fIn.value = ci || ''; fOut.value = co || '';
+  const n = nights();
+  sum.textContent = n ? `${n} night${n > 1 ? 's' : ''}: ${parse(ci).toDateString()} to ${parse(co).toDateString()}` : ci ? 'Now choose the day you leave.' : 'Choose your dates on the calendar or above.';
+};
+document.getElementById('months').addEventListener('click', e => {
+  const b = e.target.closest('.day'); if (!b || b.classList.contains('off')) return;
+  const k = b.dataset.d;
+  if (!ci || co || k <= ci) { ci = k; co = null; }
+  else if (clash(ci, k)) { ci = k; co = null; }
+  else co = k;
+  render();
+});
+document.getElementById('mPrev').onclick = () => { const p = new Date(view.getFullYear(), view.getMonth() - 1, 1); if (p >= new Date(today.getFullYear(), today.getMonth(), 1)) { view = p; render(); } };
+document.getElementById('mNext').onclick = () => { view = new Date(view.getFullYear(), view.getMonth() + 1, 1); render(); };
+fIn.min = fOut.min = iso(today);
+fIn.onchange = () => { ci = fIn.value || null; if (co && ci && co <= ci) co = null; if (ci) view = new Date(parse(ci).getFullYear(), parse(ci).getMonth(), 1); render(); };
+fOut.onchange = () => { co = fOut.value || null; render(); };
+
+/* ---- Booking request ---- */
+const ok = document.getElementById('ok');
+document.getElementById('req').addEventListener('submit', async e => {
+  e.preventDefault();
+  const name = document.getElementById('fName').value.trim(), email = document.getElementById('fEmail').value.trim();
+  ok.classList.add('show');
+  if (!ci || !co) { ok.textContent = 'Please choose the day you arrive and the day you leave.'; return; }
+  if (clash(ci, co)) { ok.textContent = 'Some of those nights are already booked. Please try other dates.'; return; }
+  if (!name || !/^\S+@\S+\.\S+$/.test(email)) { ok.textContent = 'Please add your name and a valid email so Naomi can reply.'; return; }
+  const data = { arrive: ci, leave: co, nights: nights(), guests: document.getElementById('fGuests').value, dogs: document.getElementById('fDogs').value, field: document.getElementById('fField').checked, name, email, message: document.getElementById('fMsg').value };
+  if (CONFIG.formEndpoint) {
+    try {
+      const body = new URLSearchParams({ 'form-name': 'booking', arrive: ci, leave: co, nights: String(data.nights), guests: data.guests, dogs: data.dogs, dog_field: data.field ? 'yes' : 'no', name, email, message: data.message });
+      const r = await fetch(CONFIG.formEndpoint, { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded', Accept: 'application/json' }, body: body.toString() });
+      if (!r.ok) throw new Error(r.status);
+      ok.textContent = `Thank you, ${name}. Your request has been sent and Naomi will be in touch shortly.`; }
+    catch (err) { ok.textContent = 'Sorry, that did not send. Please try again in a moment.'; }
+  } else {
+    ok.textContent = `Preview only: this request (${data.nights} nights for ${data.guests}) was not sent. On the live site it goes straight to Naomi's inbox and she replies to ${email}.`;
+  }
+});
+
+loadAvailability().then(render);
+}
+</script>
+</body>
+</html>

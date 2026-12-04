@@ -1,0 +1,21 @@
+Wiltshire Weavers Hut website: how to put it live on Netlify
+===========================================================
+
+1. Unzip this file. You get a folder with index.html, photos, netlify.toml and netlify/functions.
+2. Go to https://app.netlify.com/drop and drag the whole folder onto the page.
+3. You get a link ending in .netlify.app. Sign up or log in to Netlify to claim the site, or it stays behind a temporary password.
+
+Booking requests
+- The form uses Netlify Forms. In Netlify: Forms > booking shows every request.
+- To have them emailed: Site configuration > Notifications > Emails and webhooks > Form submission notifications > add Naomi's email.
+- If Forms shows nothing after a test, turn on form detection (Forms > Enable form detection) and drag the folder in again.
+
+Availability calendar (optional, needs the function)
+- In Airbnb: Calendar > Availability > Connect calendars > Export calendar > copy the link.
+- In Netlify: Site configuration > Environment variables > add AIRBNB_ICAL_URL = that link (and BOOKING_ICAL_URL for Booking.com if wanted).
+- The calendar function may not be included in a drag-and-drop deploy. If the calendar still says
+  "Naomi will confirm they are free", connect the site to GitHub or use the Netlify CLI (netlify deploy --prod) so the function is deployed.
+- Until then guests can still send requests; no fake booked dates are shown.
+
+Before it goes public: check Naomi is happy with the guest quotes, photos and wording, and take the
+"First draft" line out of the bottom of index.html.
