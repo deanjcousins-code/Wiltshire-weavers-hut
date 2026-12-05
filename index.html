@@ -171,6 +171,33 @@ body{transition:background-color .2s linear}
 .map{margin-top:24px;border-radius:14px;overflow:hidden;background:#f6f0e3;box-shadow:0 14px 30px rgba(0,0,0,.25)}
 .map svg{display:block;width:100%;height:auto}
 .map svg text{font-family:Figtree,sans-serif}
+
+/* round 2: hero motion, gallery, texture, reviews */
+.hero .ph>img{animation:heroZoom 24s cubic-bezier(.2,.6,.3,1) both}
+@keyframes heroZoom{from{transform:scale(1.14)}to{transform:scale(1)}}
+.hero .in>*{opacity:0;animation:heroIn 1.1s cubic-bezier(.2,.7,.2,1) forwards}
+.hero .in>*:nth-child(1){animation-delay:.25s}.hero .in>*:nth-child(2){animation-delay:.55s}.hero .in>*:nth-child(3){animation-delay:.85s}.hero .in>*:nth-child(4){animation-delay:1.1s}
+@keyframes heroIn{from{opacity:0;transform:translateY(22px);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
+body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .28 0 0 0 0 .18 0 0 0 .14 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");background-size:220px}
+:root:has(body) .green,footer{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .28 0 0 0 0 .18 0 0 0 .14 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");background-size:220px;background-blend-mode:overlay}
+.zoomable{cursor:zoom-in}
+.zoomable::after{content:"";position:absolute;right:10px;top:10px;z-index:3;width:34px;height:34px;border-radius:50%;background:rgba(0,0,0,.45) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5'/%3E%3C/svg%3E") center/18px no-repeat;opacity:.85}
+.lb{position:fixed;inset:0;z-index:60;background:rgba(8,10,7,.94);display:none;flex-direction:column;align-items:center;justify-content:center;color:#fff;touch-action:pan-y}
+.lb.open{display:flex}
+.lb img{max-width:min(94vw,1400px);max-height:78svh;object-fit:contain;border-radius:6px;box-shadow:0 20px 60px rgba(0,0,0,.5);transition:opacity .25s}
+.lb .cap{margin-top:16px;text-align:center;padding:0 20px}.lb .cap b{display:block;font:600 20px Fraunces,Georgia,serif}.lb .cap span{color:#c9d0c3;font-size:15px}
+.lb .count{position:absolute;top:18px;left:20px;font-size:14px;color:#c9d0c3}
+.lb button{position:absolute;background:rgba(255,255,255,.12);border:0;color:#fff;width:48px;height:48px;border-radius:50%;font-size:22px;cursor:pointer}
+.lb button:hover{background:rgba(255,255,255,.25)}
+.lb .x{top:12px;right:14px}.lb .pv{left:14px;top:50%;transform:translateY(-50%)}.lb .nx{right:14px;top:50%;transform:translateY(-50%)}
+@media(max-width:600px){.lb .pv,.lb .nx{top:auto;bottom:22px;transform:none}.lb .pv{left:calc(50% - 60px)}.lb .nx{right:calc(50% - 60px)}}
+.q{padding:clamp(22px,3vw,30px);border:1px solid var(--line);border-top:0;border-radius:14px;background:color-mix(in srgb,var(--panel) 88%,transparent);position:relative;box-shadow:0 10px 26px rgba(30,40,25,.08);display:flex;flex-direction:column}
+.q::before{content:"\201C";position:absolute;top:-6px;right:18px;font:600 110px/1 Fraunces,Georgia,serif;color:var(--fire);opacity:.28}
+.q .stars{color:var(--fire);letter-spacing:3px;font-size:17px;margin-bottom:12px}
+.q p{font:italic 400 clamp(19px,1.7vw,21px)/1.45 Fraunces,Georgia,serif;flex:1}
+.q footer,.q .who{display:flex;align-items:center;gap:12px;background:none;padding:0;font-size:15px;color:var(--soft)}
+.q .av{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--field2);color:#fff;font:600 18px Fraunces,Georgia,serif;flex:none}
+.q .who b{display:block;color:var(--ink);font-weight:600}
 footer{background:var(--field);color:#dfe6da;font-size:15px}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px}
 footer h3{color:#fff;margin-bottom:8px}
@@ -594,7 +621,7 @@ const QUOTES = [
   ['Naomi was a lovely host and helped us store our bikes in the storm. The place was lovely and cosy, really close to some good local pubs and walks.', 'Lucy', 'October 2026'],
   ['The area around the BnB is amazing and so serene! All round 5 stars! Would love to return in future.', 'Joseph', 'September 2026']
 ];
-document.getElementById('quotes').innerHTML = QUOTES.map(([t, n, d]) => `<blockquote class="q"><p>&ldquo;${t}&rdquo;</p><cite>${n}, ${d}, on Airbnb</cite></blockquote>`).join('');
+document.getElementById('quotes').innerHTML = QUOTES.map(([t, n, d]) => `<blockquote class="q"><div class="stars" aria-label="5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p>${t}</p><div class="who"><span class="av" aria-hidden="true">${n[0]}</span><span><b>${n}</b>${d}, on Airbnb</span></div></blockquote>`).join('');
 const LOCALS = [
   ['Days out', [
     ['Castle Combe', 'Often called the prettiest village in England. Naomi\u2019s tip: a glass of fizz by the weir at The Manor House.'],
@@ -737,6 +764,22 @@ const I={Morning:'<path d="M8 13h13v6a6 6 0 0 1-6 6h-1a6 6 0 0 1-6-6z"/><path d=
  Evening:'<path d="M16 26c-4 0-7-3-6-7 1-3 3-3 3-6 3 2 2 4 4 4 0-2 1-3 3-4 1 3 3 5 2 8-1 3-3 5-6 5z"/><path d="M8 27h16"/>',
  Winter:'<path d="M16 5v22M6.5 10.5l19 11M6.5 21.5l19-11"/><path d="M13 7l3 3 3-3M13 25l3-3 3 3"/>'};
 document.querySelectorAll('.num').forEach(n=>{const k=n.textContent.trim();if(I[k])n.insertAdjacentHTML('afterbegin',`<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[k]}</svg>`)});
+})();</script>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer"><span class="count" id="lbc"></span><button class="x" id="lbx" aria-label="Close">&times;</button><button class="pv" id="lbp" aria-label="Previous photo">&larr;</button><img id="lbi" alt=""><div class="cap"><b id="lbt"></b><span id="lbs"></span></div><button class="nx" id="lbn" aria-label="Next photo">&rarr;</button></div>
+<script>(()=>{
+const lb=document.getElementById('lb'),im=document.getElementById('lbi'),T=document.getElementById('lbt'),S=document.getElementById('lbs'),C=document.getElementById('lbc');
+const items=()=>[...document.querySelectorAll('.card')].map(c=>({src:c.querySelector('.ph').dataset.photo,t:c.querySelector('figcaption b').textContent,s:c.querySelector('figcaption span').textContent,el:c.querySelector('.ph')})).concat([...document.querySelectorAll('.ch .ph[data-photo]')].map(p=>({src:p.dataset.photo,t:p.dataset.label,s:'',el:p})));
+let L=[],i=0,last=null;
+const show=()=>{const it=L[i];im.style.opacity=0;im.onload=()=>im.style.opacity=1;im.src=it.src;im.alt=it.t;T.textContent=it.t;S.textContent=it.s;C.textContent=`${i+1} / ${L.length}`};
+const open=k=>{L=items();i=k;last=document.activeElement;lb.classList.add('open');document.body.style.overflow='hidden';show();document.getElementById('lbx').focus()};
+const close=()=>{lb.classList.remove('open');document.body.style.overflow='';last&&last.focus()};
+const go=d=>{i=(i+d+L.length)%L.length;show()};
+document.getElementById('lbx').onclick=close;document.getElementById('lbp').onclick=()=>go(-1);document.getElementById('lbn').onclick=()=>go(1);
+lb.addEventListener('click',e=>{if(e.target===lb)close()});
+addEventListener('keydown',e=>{if(!lb.classList.contains('open'))return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')go(-1);if(e.key==='ArrowRight')go(1)});
+let x0=null;lb.addEventListener('touchstart',e=>x0=e.touches[0].clientX,{passive:true});lb.addEventListener('touchend',e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>45)go(dx<0?1:-1);x0=null});
+const wire=()=>{const all=items();all.forEach((it,k)=>{const el=it.el;if(el.dataset.lb)return;el.dataset.lb=1;el.classList.add('zoomable');el.tabIndex=0;el.setAttribute('role','button');el.setAttribute('aria-label','Open photo: '+it.t);el.addEventListener('click',()=>open(items().findIndex(x=>x.el===el)));el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();el.click()}})})};
+wire();
 })();</script>
 </body>
 </html>
