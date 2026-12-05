@@ -198,6 +198,8 @@ body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/20
 .q footer,.q .who{display:flex;align-items:center;gap:12px;background:none;padding:0;font-size:15px;color:var(--soft)}
 .q .av{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--field2);color:#fff;font:600 18px Fraunces,Georgia,serif;flex:none}
 .q .who b{display:block;color:var(--ink);font-weight:600}
+.seasons{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,2vw,24px);margin-top:28px}@media(max-width:900px){.seasons{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:520px){.seasons{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(-1*max(5vw,16px));padding-inline:max(5vw,16px);scrollbar-width:none}.season{flex:0 0 72vw;scroll-snap-align:start}}
+.season{margin:0;border-radius:12px;overflow:hidden;background:color-mix(in srgb,var(--panel) 88%,transparent);border:1px solid var(--line);box-shadow:0 10px 24px rgba(30,40,25,.08)}.season .simg{aspect-ratio:4/3;overflow:hidden}.season img{width:100%;height:100%;object-fit:cover;transition:transform .8s ease}.season:hover img{transform:scale(1.05)}.season figcaption{padding:16px 18px 20px;display:grid;gap:6px}.season .stag{display:inline-flex;align-items:center;gap:8px;font:600 14px Figtree,sans-serif;color:var(--fire2)}.season .stag svg{width:22px;height:22px}.season b{font:600 20px/1.2 Fraunces,Georgia,serif}.season .soft{font-size:15px;line-height:1.5}
 footer{background:var(--field);color:#dfe6da;font-size:15px}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px}
 footer h3{color:#fff;margin-bottom:8px}
@@ -343,6 +345,14 @@ footer h3{color:#fff;margin-bottom:8px}
     <div class="num" style="color:#f6a56f">Winter</div>
     <h2>Just as lovely when it snows</h2>
     <p>With the woodburner lit and a heated washroom next door, a winter break here is all fireside reading and frosty morning walks.</p>
+  </div>
+</section>
+
+<section class="band" id="seasons">
+  <div class="wrap">
+    <h2 style="margin-bottom:12px">Lovely in every season</h2>
+    <p class="soft">There is no wrong time to come. Each season brings something different to the farm.</p>
+    <div class="seasons"><figure class="season"><div class="simg"><img src="photos/animals.jpg" alt="Fresh green fields" loading="lazy"></div><figcaption><span class="stag"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 27V15"/><path d="M16 15c-5 0-8-3-8-8 5 0 8 3 8 8zM16 18c4 0 7-2 7-7-4 0-7 2-7 7z"/></svg>Spring</span><b>Fresh green fields</b><span class="soft">Longer days, birdsong in the hedgerows and the animals out grazing in the sunshine.</span></figcaption></figure><figure class="season"><div class="simg"><img src="photos/sunset.jpg" alt="Long golden evenings" loading="lazy"></div><figcaption><span class="stag"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="16" cy="16" r="5"/><path d="M16 4v3M16 25v3M4 16h3M25 16h3M7.5 7.5l2 2M22.5 22.5l2 2M7.5 24.5l2-2M22.5 9.5l2-2"/></svg>Summer</span><b>Long golden evenings</b><span class="soft">Sunsets over the field from your deck, then the fire pit and the stars.</span></figcaption></figure><figure class="season"><div class="simg"><img src="photos/tour-woodburner.jpg" alt="Crisp walks, cosy nights" loading="lazy"></div><figcaption><span class="stag"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 28V18"/><path d="M16 18c-6-1-9-5-9-11 3 2 5 1 9-3 4 4 6 5 9 3 0 6-3 10-9 11z"/></svg>Autumn</span><b>Crisp walks, cosy nights</b><span class="soft">Westonbirt’s famous colours by day, logs on the woodburner by night.</span></figcaption></figure><figure class="season"><div class="simg"><img src="photos/winter.jpg" alt="Frost, fire and quiet" loading="lazy"></div><figcaption><span class="stag"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 5v22M6.5 10.5l19 11M6.5 21.5l19-11"/><path d="M13 7l3 3 3-3M13 25l3-3 3 3"/></svg>Winter</span><b>Frost, fire and quiet</b><span class="soft">Frosty morning walks, then back to a warm hut and a good book by the fire.</span></figcaption></figure></div>
   </div>
 </section>
 
