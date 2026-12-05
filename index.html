@@ -394,7 +394,7 @@ footer h3{color:#fff;margin-bottom:8px}
  <path d="M214,196 C220,220 226,230 228,246" fill="none" stroke="#2f4a2a" stroke-width="2" opacity=".45"/>
  <path d="M206,198 C190,214 168,232 146,228 C124,224 124,204 140,196 C158,188 184,186 206,198Z" fill="none" stroke="#e8742c" stroke-width="2.5" stroke-dasharray="1 6"/><g transform="translate(26,252)" fill="none" stroke="#e8742c" stroke-width="1.8" stroke-linecap="round"><circle cx="0" cy="-9" r="2.2" fill="#e8742c" stroke="none"/><path d="M0,-6 l-1,7 l-4,6 M-1,1 l4,6 M-1,-4 l-4,3 M0,-4 l4,2"/></g>
  <text x="36" y="252" font-size="11" font-weight="700" fill="#b9521a">4-mile walk from the door</text><text x="36" y="265" font-size="10.5" fill="#2f4a2a" opacity=".75">via Kington Langley</text>
- <g fill="#8fae7a" opacity=".9"><circle cx="168" cy="150" r="9"/><circle cx="180" cy="146" r="7"/><circle cx="252" cy="214" r="8"/><circle cx="262" cy="220" r="6"/><circle cx="60" cy="150" r="8"/><circle cx="330" cy="200" r="7"/></g>
+ <g fill="#8fae7a" opacity=".9"><circle cx="168" cy="150" r="9"/><circle cx="180" cy="146" r="7"/><circle cx="252" cy="214" r="8"/><circle cx="262" cy="220" r="6"/><circle cx="330" cy="200" r="7"/></g>
  <g fill="#fff" stroke="#2f4a2a" stroke-width="1"><ellipse cx="236" cy="140" rx="6" ry="4"/><ellipse cx="250" cy="134" rx="6" ry="4"/><ellipse cx="226" cy="128" rx="5" ry="3.5"/></g>
  <text x="222" y="120" font-size="10" font-style="italic" fill="#2f4a2a" opacity=".7">the flock</text>
  <g transform="translate(214,186)">
@@ -407,6 +407,7 @@ footer h3{color:#fff;margin-bottom:8px}
  <text x="306" y="174" font-size="12" font-weight="700" fill="#1a0f07" text-anchor="middle">Wiltshire Weavers Hut</text>
  <circle cx="228" cy="254" r="6" fill="#2f4a2a"/><text x="240" y="258" font-size="13" font-weight="700" fill="#2f4a2a">Chippenham</text><text x="240" y="272" font-size="11" fill="#2f4a2a" opacity=".75">10 min</text>
  <g transform="translate(96,184)"><circle r="6" fill="#2f4a2a"/><text x="0" y="-12" font-size="13" font-weight="700" fill="#2f4a2a" text-anchor="middle">Castle Combe</text><text x="0" y="22" font-size="11" fill="#2f4a2a" opacity=".75" text-anchor="middle">15 min</text></g>
+ <g fill="#2f4a2a"><path d="M20,84 l-4,-15 l14,10z"/><text x="30" y="96" font-size="13" font-weight="700">Malmesbury</text><text x="30" y="110" font-size="11" opacity=".75">15 min</text><text x="30" y="128" font-size="13" font-weight="700">Westonbirt Arboretum</text><text x="30" y="142" font-size="11" opacity=".75">25 min</text></g>
  <g fill="#2f4a2a"><path d="M36,300 l-14,10 l4,-15z"/><text x="44" y="300" font-size="13" font-weight="700">Bath</text><text x="44" y="314" font-size="11" opacity=".75">30 min</text></g>
  <g fill="#2f4a2a"><path d="M372,58 l14,-10 l-4,15z"/><text x="368" y="76" font-size="13" font-weight="700" text-anchor="end">Cirencester</text><text x="368" y="90" font-size="11" opacity=".75" text-anchor="end">30 min</text></g>
  <g transform="translate(360,250)" fill="none" stroke="#2f4a2a" stroke-width="2"><circle r="16" fill="#fff"/><path d="M0,-11 l4,11 l-4,-3 l-4,3z" fill="#2f4a2a"/><text y="-21" font-size="11" font-weight="700" fill="#2f4a2a" stroke="none" text-anchor="middle">N</text></g>
@@ -644,7 +645,7 @@ const LOCALS = [
   ]]
 ];
 document.getElementById('locals').innerHTML = LOCALS.map(([h, xs]) => `<div><h3>${h}</h3><ul>${xs.map(([a, b]) => `<li><b>${a}</b><span>${b}</span></li>`).join('')}</ul></div>`).join('');
-const DIST = [['Kington Langley walk', 'from the door, 4-mile circular'], ['Castle Combe', 'about 15 min'], ['Chippenham', 'about 10 min'], ['Bath', 'about 30 min'], ['Cirencester and the Cotswolds', 'about 30 min']];
+const DIST = [['Kington Langley walk', 'from the door, 4-mile circular'], ['Castle Combe', 'about 15 min'], ['Chippenham', 'about 10 min'], ['Malmesbury', 'about 15 min'], ['Westonbirt Arboretum', 'about 25 min'], ['Bath', 'about 30 min'], ['Cirencester and the Cotswolds', 'about 30 min']];
 document.getElementById('dist').innerHTML = DIST.map(([a, b]) => `<li><b>${a}</b><span class="nowrap">${b}</span></li>`).join('');
 const FAQ = [
   ['How do I check in?', 'Self check-in with a lockbox. Naomi sends the code before you arrive, along with directions to the hut.'],
