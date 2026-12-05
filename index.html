@@ -391,7 +391,7 @@ footer h3{color:#fff;margin-bottom:8px}
     <div>
       <h2>Tucked away, easy to reach</h2>
       <p class="soft" style="margin-top:16px">Sutton Benger, Wiltshire. A quiet parish in a clay valley on the edge of the Cotswolds. The full address is shared once your booking is confirmed.</p>
-      <div class="map"><svg viewBox="0 0 400 320" role="img" aria-label="Illustrated map: the hut sits among fields, near Chippenham, Castle Combe and the Kington Langley walk, with Bath to the south-west and the Cotswolds to the north-east" stroke-linecap="round" stroke-linejoin="round">
+      <div class="map"><svg viewBox="0 0 400 320" role="img" aria-label="Illustrated map: the hut sits among fields, near Chippenham, Castle Combe, Biddestone and the Kington Langley walk, with Bath to the south-west and the Cotswolds to the north-east" stroke-linecap="round" stroke-linejoin="round">
  <rect width="400" height="320" fill="#f6f0e3"/>
  <g fill="#c9d6b8" opacity=".9"><path d="M0,70 q30,-26 60,-6 q30,-28 64,-4 q28,-24 60,0 q30,-22 62,2 q34,-26 70,-2 q30,-20 84,-6 V0 H0Z"/></g>
  <g fill="none" stroke="#2f4a2a" stroke-width="1.3" opacity=".25"><path d="M20,100 q60,10 120,-4 M260,90 q60,12 130,0 M30,250 q70,-14 140,6 M270,260 q50,-10 120,4 M60,200 q40,-6 80,4 M300,190 q40,8 90,-2"/></g>
@@ -417,7 +417,8 @@ footer h3{color:#fff;margin-bottom:8px}
  <circle cx="228" cy="254" r="6" fill="#2f4a2a"/><text x="240" y="258" font-size="13" font-weight="700" fill="#2f4a2a">Chippenham</text><text x="240" y="272" font-size="11" fill="#2f4a2a" opacity=".75">10 min</text>
  <g transform="translate(96,184)"><circle r="6" fill="#2f4a2a"/><text x="0" y="-12" font-size="13" font-weight="700" fill="#2f4a2a" text-anchor="middle">Castle Combe</text><text x="0" y="22" font-size="11" fill="#2f4a2a" opacity=".75" text-anchor="middle">15 min</text></g>
  <g fill="#2f4a2a"><path d="M20,84 l-4,-15 l14,10z"/><text x="30" y="96" font-size="13" font-weight="700">Malmesbury</text><text x="30" y="110" font-size="11" opacity=".75">15 min</text><text x="30" y="128" font-size="13" font-weight="700">Westonbirt Arboretum</text><text x="30" y="142" font-size="11" opacity=".75">25 min</text></g>
- <g fill="#2f4a2a"><path d="M36,300 l-14,10 l4,-15z"/><text x="44" y="300" font-size="13" font-weight="700">Bath</text><text x="44" y="314" font-size="11" opacity=".75">30 min</text></g>
+ <g transform="translate(124,282)"><circle r="5" fill="#2f4a2a"/><text x="9" y="4" font-size="13" font-weight="700" fill="#2f4a2a">Biddestone</text><text x="9" y="17" font-size="11" fill="#2f4a2a" opacity=".75">duck pond, 15 min</text></g>
+<g fill="#2f4a2a"><path d="M36,300 l-14,10 l4,-15z"/><text x="44" y="300" font-size="13" font-weight="700">Bath</text><text x="44" y="314" font-size="11" opacity=".75">30 min</text></g>
  <g fill="#2f4a2a"><path d="M372,58 l14,-10 l-4,15z"/><text x="368" y="76" font-size="13" font-weight="700" text-anchor="end">Cirencester</text><text x="368" y="90" font-size="11" opacity=".75" text-anchor="end">30 min</text></g>
  <g transform="translate(360,250)" fill="none" stroke="#2f4a2a" stroke-width="2"><circle r="16" fill="#fff"/><path d="M0,-11 l4,11 l-4,-3 l-4,3z" fill="#2f4a2a"/><text y="-21" font-size="11" font-weight="700" fill="#2f4a2a" stroke="none" text-anchor="middle">N</text></g>
 </svg></div>
@@ -654,7 +655,7 @@ const LOCALS = [
   ]]
 ];
 document.getElementById('locals').innerHTML = LOCALS.map(([h, xs]) => `<div><h3>${h}</h3><ul>${xs.map(([a, b]) => `<li><b>${a}</b><span>${b}</span></li>`).join('')}</ul></div>`).join('');
-const DIST = [['Walk from the door via Kington Langley', '4-mile loop'], ['Castle Combe', 'about 15 min'], ['Chippenham', 'about 10 min'], ['Malmesbury', 'about 15 min'], ['Westonbirt Arboretum', 'about 25 min'], ['Bath', 'about 30 min'], ['Cirencester and the Cotswolds', 'about 30 min']];
+const DIST = [['Walk from the door via Kington Langley', '4-mile loop'], ['Castle Combe', 'about 15 min'], ['Biddestone duck pond', 'about 15 min'], ['Chippenham', 'about 10 min'], ['Malmesbury', 'about 15 min'], ['Westonbirt Arboretum', 'about 25 min'], ['Bath', 'about 30 min'], ['Cirencester and the Cotswolds', 'about 30 min']];
 document.getElementById('dist').innerHTML = DIST.map(([a, b]) => `<li><b>${a}</b><span>${b}</span></li>`).join('');
 const FAQ = [
   ['How do I check in?', 'Self check-in with a lockbox. Naomi sends the code before you arrive, along with directions to the hut.'],
