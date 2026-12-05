@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 300 300" stroke-linecap="round" stroke-linejoin="round">
+ <defs>
+  <path id="topa" d="M40,150 a110,110 0 0,1 220,0"/>
+  <path id="bota" d="M26,150 a124,124 0 0,0 248,0"/>
+  <clipPath id="ina"><circle cx="150" cy="150" r="92"/></clipPath>
+ </defs>
+ <circle cx="150" cy="150" r="142" fill="#f8f4ec" stroke="#2f4a2a" stroke-width="4"/>
+ <circle cx="150" cy="150" r="135" fill="none" stroke="#2f4a2a" stroke-width="1.2"/>
+ <circle cx="150" cy="150" r="94" fill="#f8f4ec" stroke="#2f4a2a" stroke-width="2.5"/>
+ <text font-family="Fraunces,Georgia,serif" font-size="19" font-weight="600" letter-spacing="2.6" fill="#2f4a2a" text-anchor="middle"><textPath href="#topa" startOffset="50%">WILTSHIRE WEAVERS HUT</textPath></text>
+ <text font-family="Figtree,sans-serif" font-size="12.5" font-weight="700" letter-spacing="3.2" fill="#e8742c" text-anchor="middle"><textPath href="#bota" startOffset="50%">SHEPHERD'S HUT · SUTTON BENGER</textPath></text>
+ <path d="M24,150 l5,-5 l5,5 l-5,5z M266,150 l5,-5 l5,5 l-5,5z" fill="#e8742c"/>
+ <g clip-path="url(#ina)">
+  <circle cx="214" cy="104" r="13" fill="#e8742c" opacity=".85"/>
+  <path d="M30,178 q10,-8 20,-2 q10,-8 20,-2 q8,-9 18,-2 q10,-8 20,-1 q9,-8 18,0 q10,-8 20,0 q9,-7 18,1 q10,-8 20,0 q9,-7 18,1 q8,-7 20,2 q10,-8 20,0 q8,-6 14,2 V200 H50Z" fill="#3f6136" opacity=".55"/>
+  <path d="M40,182 H262 V262 H40Z" fill="#3f6136"/>
+  <path d="M40,240 H262 V262 H40Z" fill="#2f4a2a"/>
+  <path d="M70,198 H112 M196,196 H236" fill="none" stroke="#2f4a2a" stroke-width="2"/>
+  <path d="M182,96 c-7,-7 5,-12 -1,-19 c-6,-7 6,-12 0,-19" fill="none" stroke="#2f4a2a" stroke-width="2.5" opacity=".55"/>
+  <rect x="176" y="98" width="11" height="25" fill="#2f4a2a"/><rect x="173" y="98" width="17" height="5" rx="1.5" fill="#2f4a2a"/>
+  <path d="M106,130 H194 V181 H106Z" fill="#b07a45" stroke="#2f4a2a" stroke-width="3"/>
+  <path d="M117,131 V180 M128,131 V180 M139,131 V180 M150,131 V180 M161,131 V180 M172,131 V180 M183,131 V180" stroke="#8d5e33" stroke-width="1.3"/>
+  <path d="M97,122 H203 V130 H97Z" rx="2" fill="#2f4a2a" stroke="#2f4a2a" stroke-width="2"/>
+  <path d="M116,166 V154 a9,9 0 0,1 18,0 V166Z" fill="#e8742c" stroke="#2f4a2a" stroke-width="2.5"/>
+  <path d="M125,146 V166 M116,157 H134" stroke="#2f4a2a" stroke-width="1.8"/>
+  <rect x="158" y="146" width="20" height="34" rx="2" fill="#2f4a2a"/><circle cx="173" cy="164" r="1.6" fill="#e8742c"/>
+  <path d="M154,180 h28 l3,4 h-34z" fill="#c9b48f" stroke="#2f4a2a" stroke-width="1.8"/>
+  
+  
+  
+  <g>
+   <g transform="translate(232,-1) scale(-1,1)"><path d="M104,208 q-3,-6 3,-8 q2,-5 8,-3 q5,-3 8,2 q6,1 4,7 q1,6 -6,6 h-12 q-7,0 -5,-4z" fill="#f8f4ec" stroke="#2f4a2a" stroke-width="1.8"/>
+   <ellipse cx="100" cy="205" rx="4" ry="3.2" fill="#2f4a2a"/><path d="M110,212 v5 M120,212 v5" stroke="#2f4a2a" stroke-width="1.8"/></g>
+   <g transform="translate(410,-6) scale(-1,1)"><g stroke="#2f4a2a" stroke-width="1.8" fill="#c9b48f">
+    <path d="M192,213 v9 M197,213 v9 M208,213 v9 M213,213 v9" fill="none"/>
+    <path d="M187,206 q0,-8 9,-8 h12 q8,0 8,8 q0,7 -8,7 h-13 q-8,0 -8,-7z"/>
+    <path d="M208,201 L210,182 h7 L216,202Z"/>
+    <path d="M210,182 l-1,-6 l3,4 M215,180 l2,-5 l0,6"/>
+    <path d="M209,183 q0,-6 6,-6 h3 q6,0 6,4 q0,3 -5,3 h-9z"/>
+   </g><circle cx="216" cy="180.5" r="1.1" fill="#2f4a2a"/></g>
+  </g>
+ </g>
+</svg>
