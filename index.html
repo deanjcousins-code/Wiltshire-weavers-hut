@@ -56,7 +56,7 @@ img{max-width:100%;display:block}
 /* photo slots: real photo sits over the illustrated stand-in */
 .ph{position:relative;overflow:hidden;clip-path:inset(0);background:var(--field2)}
 .ph>svg{position:absolute;inset:0;width:100%;height:100%}
-.ph>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ph>img,.ph>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .ph .tag{position:absolute;right:12px;bottom:12px;z-index:2;background:rgba(0,0,0,.55);color:#fff;font-size:13px;padding:4px 10px;border-radius:6px}
 .ph.has-photo .tag{display:none}
 
@@ -296,7 +296,7 @@ footer h3{color:#fff;margin-bottom:8px}
 <main>
 <section class="band" id="stay">
   <div class="wrap ch">
-    <div class="ph reveal" data-photo="photos/morning.jpg" data-scene="coffee" data-label="Morning view from the hut window"></div>
+    <div class="ph reveal" data-photo="photos/video-window.jpg" data-video="photos/video-window.mp4" data-scene="coffee" data-label="Morning view from the hut window"></div>
     <div>
       <div class="num">Morning</div>
       <h2>Wake slowly, coffee in hand</h2>
@@ -308,7 +308,7 @@ footer h3{color:#fff;margin-bottom:8px}
 
 <section class="band green">
   <div class="wrap ch flip">
-    <div class="ph reveal" data-photo="photos/animals.jpg" data-scene="animals" data-label="Sheep and alpacas in the field"></div>
+    <div class="ph reveal" data-photo="photos/video-alpacas.jpg" data-video="photos/video-alpacas.mp4" data-scene="animals" data-label="The alpacas coming over to say hello"></div>
     <div>
       <div class="num">Daytime</div>
       <h2>Your neighbours have hooves, and feathers</h2>
@@ -611,7 +611,7 @@ const fill = el => {
   if (el.dataset.photo) {
     const img = new Image();
     img.alt = el.dataset.label;
-    img.onload = () => { el.appendChild(img); el.classList.add('has-photo'); };
+    img.onload = () => { el.appendChild(img); el.classList.add('has-photo'); if (el.dataset.video) { const v = document.createElement('video'); v.className = 'clip'; v.muted = true; v.loop = true; v.playsInline = true; v.preload = 'none'; v.poster = el.dataset.photo; v.setAttribute('aria-label', 'Video: ' + el.dataset.label); v.innerHTML = `<source src="${el.dataset.video}" type="video/mp4">`; el.appendChild(v); window.__clip && window.__clip(v); } };
     img.src = el.dataset.photo;
   }
 };
@@ -634,16 +634,18 @@ const TOUR = [
   ['wash', 'photos/tour-shower.jpg', 'The shower', 'Hot, powerful and all yours'],
   ['fire', 'photos/tour-patio.jpg', 'The fire pit', 'Lit and ready, with wood and kindling provided'],
   ['dawn', 'photos/tour-view.jpg', 'The view', 'Open fields and grazing sheep, right outside'],
+  ['dawn', 'photos/morning.jpg', 'Open the window', 'Fresh air and the field, straight from bed'],
   ['dawn', 'photos/tour-sunrise.jpg', 'Sunrise in the orchard', 'Worth setting an alarm for'],
   ['animals', 'photos/tour-sheep.jpg', 'Morning visitors', 'The flock likes to wander up to the hut'],
   ['animals', 'photos/tour-alpacas.jpg', 'The alpacas', 'Curious, fluffy and very photogenic'],
   ['animals', 'photos/tour-alpaca-hello.jpg', 'Hello there', 'They will come over to say hello'],
   ['animals', 'photos/tour-hens.jpg', 'The hens', 'Part of the welcome committee'],
+  ['animals', 'photos/video-pigs.jpg', 'The pigs', 'A mum and her piglets, busy in the mud', 'photos/video-pigs.mp4'],
   ['animals', 'photos/tour-eggs.jpg', 'Fresh eggs', 'Fresh eggs for sale on the farm'],
   ['animals', 'photos/tour-geese.jpg', 'The geese', 'The farm&rsquo;s self-appointed security']
 ];
 const strip = document.getElementById('strip');
-strip.innerHTML = TOUR.map(([s, p, t, c]) => `<figure class="card"><div class="ph" data-scene="${s}" data-photo="${p}" data-label="${t}"></div><figcaption><b>${t}</b><span class="soft">${c}</span></figcaption></figure>`).join('');
+strip.innerHTML = TOUR.map(([s, p, t, c, v]) => `<figure class="card"><div class="ph" data-scene="${s}" data-photo="${p}"${v ? ` data-video="${v}"` : ''} data-label="${t}"></div><figcaption><b>${t}</b><span class="soft">${c}</span></figcaption></figure>`).join('');
 document.querySelectorAll('.ph').forEach(fill);
 const step = d => strip.scrollBy({ left: d * (strip.querySelector('.card').offsetWidth + 18), behavior: 'smooth' });
 document.getElementById('prev').onclick = () => step(-1);
@@ -865,8 +867,8 @@ size();addEventListener('resize',()=>{size();if(rm)draw(0)});
 if(rm){draw(0);return}
 new IntersectionObserver(es=>{const v=es[0].isIntersecting;if(v&&!run){run=true;last=performance.now();raf=requestAnimationFrame(draw)}else if(!v){run=false;cancelAnimationFrame(raf)}}).observe(sec);
 })();</script>
-<script>(()=>{const vs=[...document.querySelectorAll('video.clip')];if(!vs.length)return;
+<script>(()=>{const vs=[...document.querySelectorAll('.season video.clip')];
 const rm=matchMedia('(prefers-reduced-motion:reduce)').matches;if(rm)return;
-const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){if(v.preload==='none'){v.preload='auto';v.load()}v.play().catch(()=>{})}else v.pause()}),{threshold:.35});vs.forEach(v=>io.observe(v))})();</script>
+const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){if(v.preload==='none'){v.preload='auto';v.load()}v.play().catch(()=>{})}else v.pause()}),{threshold:.35});vs.forEach(v=>io.observe(v));window.__clip=v=>io.observe(v);document.querySelectorAll('.ph video.clip').forEach(v=>io.observe(v))})();</script>
 </body>
 </html>
