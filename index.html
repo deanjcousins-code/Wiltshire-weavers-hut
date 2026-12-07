@@ -229,6 +229,22 @@ footer h3{color:#fff;margin-bottom:8px}
 @media(max-width:700px){.bleed.top{min-height:0;display:flex;flex-direction:column-reverse;background:#0c0e14}.bleed.top::after{display:none}.bleed.top .ph{position:relative;inset:auto;aspect-ratio:4/3;width:100%}.bleed.top .ph>img{transform:none!important;object-position:50% 50%!important}.bleed.top .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(#0c0e14,rgba(12,14,20,0) 22%);z-index:1}.bleed.top .in{padding-bottom:22px}}
 .bleed.top .stars{display:none;background:none}@media(max-width:700px){.bleed.top .stars{display:block;inset:0 0 auto 0;height:calc(100% - 75vw + 40px)}}
 .brand-logo{width:52px;height:52px;border-radius:50%;flex:none;box-shadow:0 1px 4px rgba(0,0,0,.18)}
+.bleed.dusk::after{background:linear-gradient(to top,#0c0e14 0%,rgba(12,14,20,.92) 10%,rgba(12,14,20,.72) 26%,rgba(12,14,20,.42) 46%,rgba(12,14,20,.15) 66%,rgba(12,14,20,0) 82%)}@media(max-width:700px){.bleed.top{margin-top:-1px}}
+.crest-badge .smoke{position:absolute;left:56.2%;top:36.6%;width:0;height:0;z-index:2;pointer-events:none}
+.smoke i{position:absolute;left:-9px;top:-14px;width:18px;height:18px;border-radius:50%;background:radial-gradient(circle,rgba(150,148,142,.75) 0%,rgba(165,162,155,.45) 45%,rgba(175,172,165,0) 72%);opacity:0;filter:blur(1px);animation:puff 5.4s linear infinite}
+.smoke i:nth-child(2){animation-delay:.9s}.smoke i:nth-child(3){animation-delay:1.8s}.smoke i:nth-child(4){animation-delay:2.7s}.smoke i:nth-child(5){animation-delay:3.6s}.smoke i:nth-child(6){animation-delay:4.5s}
+@keyframes puff{0%{opacity:0;transform:translate(0,0) scale(.3)}12%{opacity:.85}50%{opacity:.55;transform:translate(18px,-7px) scale(1.25)}100%{opacity:0;transform:translate(56px,-11px) scale(2.1)}}
+@media(prefers-reduced-motion:reduce){.smoke i{animation:none;opacity:.6}.smoke i:nth-child(n+3){display:none}.smoke i:nth-child(2){transform:translate(8px,-22px) scale(1.4);opacity:.4}}
+.crest-badge .meadow{position:absolute;inset:0;z-index:2;pointer-events:none;clip-path:circle(47.6% at 50% 50%)}
+.meadow .sw{position:absolute;display:block;transform-origin:50% 100%;animation:sway 4.6s ease-in-out infinite alternate;will-change:transform}
+.meadow .sa{left:2%;top:40%;width:15.5%;animation-duration:5.2s}.meadow .sb{left:10%;top:65%;width:23.5%;animation-duration:4.4s;animation-delay:-1.3s}.meadow .sc{left:60%;top:79%;width:30.5%;animation-duration:4.9s;animation-delay:-2.1s}.meadow .sd{left:79%;top:65%;width:14%;animation-duration:5.6s;animation-delay:-.7s}
+@keyframes sway{0%{transform:rotate(-1.6deg) skewX(1deg)}100%{transform:rotate(1.4deg) skewX(-1deg)}}
+.meadow .rabbit{position:absolute;left:0;top:74%;width:12%;filter:drop-shadow(0 1px 1px rgba(60,40,20,.35));transform:translateX(-120%);animation:hopX 16s linear infinite}
+.rabbit .rb{transform-box:fill-box;transform-origin:50% 100%;animation:hopY .55s ease-in-out infinite}
+@keyframes hopX{0%,6%{transform:translateX(-140%)}46%{transform:translateX(410%)}54%{transform:translateX(410%)}92%,100%{transform:translateX(930%)}}
+@keyframes hopY{0%,100%{transform:translateY(0) scaleY(.92)}45%{transform:translateY(-42%) scaleY(1.05) rotate(-6deg)}}
+@media(prefers-reduced-motion:reduce){.meadow .sw{animation:none}.meadow .rabbit{display:none}}
+.crest-badge .badge-vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:50%;z-index:1}
 </style>
 </head>
 <body>
@@ -294,7 +310,7 @@ footer h3{color:#fff;margin-bottom:8px}
   </div>
 </section>
 
-<section class="bleed">
+<section class="bleed dusk">
   <div class="ph" data-photo="photos/sunset.jpg" data-scene="fire" data-label="Sunset over the field with the sheep"></div>
   <div class="stars" aria-hidden="true"></div>
   <div class="in">
@@ -487,7 +503,7 @@ footer h3{color:#fff;margin-bottom:8px}
 </section>
 <section class="band crest">
   <div class="wrap">
-    <div class="crest-badge"><div class="float"><img src="photos/logo-badge.webp" width="1000" height="1000" alt="Wiltshire Weavers Hut badge" style="display:block;width:100%;height:auto"></div></div>
+    <div class="crest-badge"><div class="float"><img src="photos/logo-badge.webp" width="1000" height="1000" alt="Wiltshire Weavers Hut badge" style="display:block;width:100%;height:auto"><video class="clip badge-vid" muted loop playsinline preload="none" poster="photos/badge.jpg" aria-hidden="true"><source src="photos/badge.mp4" type="video/mp4"></video></div></div>
     <p>A little bit of countryside magic, waiting for you.</p>
     <a class="btn" href="#book">Check dates</a>
   </div>
