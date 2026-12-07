@@ -227,6 +227,7 @@ footer h3{color:#fff;margin-bottom:8px}
 .bleed .ph>img{object-position:var(--op,50% 50%)}
 .bleed.top{align-items:start}.bleed.top::after{background:linear-gradient(to bottom,rgba(6,8,14,.85) 0%,rgba(6,8,14,.6) 30%,rgba(6,8,14,.2) 55%,rgba(6,8,14,0) 72%)}.bleed.top .in{padding-top:clamp(40px,8vh,90px)}
 @media(max-width:700px){.bleed.top{min-height:0;display:flex;flex-direction:column-reverse;background:#0c0e14}.bleed.top::after{display:none}.bleed.top .ph{position:relative;inset:auto;aspect-ratio:4/3;width:100%}.bleed.top .ph>img{transform:none!important;object-position:50% 50%!important}.bleed.top .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(#0c0e14,rgba(12,14,20,0) 22%);z-index:1}.bleed.top .in{padding-bottom:22px}}
+.bleed.top .stars{display:none;background:none}@media(max-width:700px){.bleed.top .stars{display:block;inset:0 0 auto 0;height:calc(100% - 75vw + 40px)}}
 </style>
 </head>
 <body>
@@ -345,6 +346,7 @@ footer h3{color:#fff;margin-bottom:8px}
 </section>
 
 <section class="bleed top">
+  <div class="stars" aria-hidden="true"></div>
   <div class="ph" data-photo="photos/firepit.jpg" data-scene="fire" data-label="Toasting marshmallows round the fire pit at dusk" style="--op:50% 60%"></div>
   <div class="in">
     <div class="num" style="color:#f6a56f">Evening</div>
@@ -846,7 +848,7 @@ wire();
 })();</script>
 <script>(()=>{
 /* twinkling stars */
-const st=document.querySelector('.bleed .stars');if(st){let h='';for(let i=0;i<46;i++){const s=(Math.random()*2+1.2).toFixed(1);h+=`<i style="left:${(Math.random()*100).toFixed(1)}%;top:${(Math.random()*100).toFixed(1)}%;--s:${s}px;--d:${(2.5+Math.random()*4).toFixed(1)}s;--l:-${(Math.random()*6).toFixed(1)}s"></i>`}st.innerHTML=h}
+document.querySelectorAll('.bleed .stars').forEach(st=>{let h='';const n=st.closest('.top')?70:46;for(let i=0;i<n;i++){const s=(Math.random()*2+1.2).toFixed(1);h+=`<i style="left:${(Math.random()*100).toFixed(1)}%;top:${(Math.random()*100).toFixed(1)}%;--s:${s}px;--d:${(2.5+Math.random()*4).toFixed(1)}s;--l:-${(Math.random()*6).toFixed(1)}s"></i>`}st.innerHTML=h});
 const rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 /* gentle photo drift */
 if(!rm){const phs=[...document.querySelectorAll('.bleed .ph,.ch .ph')];let tk=0;const up=()=>{tk=0;const vh=innerHeight;for(const p of phs){const r=p.getBoundingClientRect();if(r.bottom<0||r.top>vh)continue;const k=((r.top+r.height/2)-vh/2)/(vh+r.height);const im=p.querySelector('img');if(im)im.style.setProperty('--py',(k*-0.1*r.height).toFixed(1)+'px')}};addEventListener('scroll',()=>{if(!tk){tk=1;requestAnimationFrame(up)}},{passive:true});addEventListener('load',up);setInterval(up,1500)}
