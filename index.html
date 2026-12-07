@@ -223,6 +223,10 @@ footer h3{color:#fff;margin-bottom:8px}
 
 .reveal{transition:transform 1.2s ease}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{transition:none}}
+.clip{opacity:0;transition:opacity .7s ease}.clip.on{opacity:1}.ph.has-video>img{transform:none!important;will-change:auto}.simg{background:var(--field2) center/cover no-repeat}
+.bleed .ph>img{object-position:var(--op,50% 50%)}
+.bleed.top{align-items:start}.bleed.top::after{background:linear-gradient(to bottom,rgba(6,8,14,.85) 0%,rgba(6,8,14,.6) 30%,rgba(6,8,14,.2) 55%,rgba(6,8,14,0) 72%)}.bleed.top .in{padding-top:clamp(40px,8vh,90px)}
+@media(max-width:700px){.bleed.top{min-height:0;display:flex;flex-direction:column-reverse;background:#0c0e14}.bleed.top::after{display:none}.bleed.top .ph{position:relative;inset:auto;aspect-ratio:4/3;width:100%}.bleed.top .ph>img{transform:none!important;object-position:50% 50%!important}.bleed.top .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(#0c0e14,rgba(12,14,20,0) 22%);z-index:1}.bleed.top .in{padding-bottom:22px}}
 </style>
 </head>
 <body>
@@ -334,9 +338,18 @@ footer h3{color:#fff;margin-bottom:8px}
   <div class="ph" data-photo="photos/sunset.jpg" data-scene="fire" data-label="Sunset over the field with the sheep"></div>
   <div class="stars" aria-hidden="true"></div>
   <div class="in">
+    <div class="num" style="color:#f6a56f">Dusk</div>
+    <h2>Sunset over the flock</h2>
+    <p>As the day winds down, the sun sinks behind the field while the sheep and alpacas graze. Pour a drink, sit out on your deck and watch the first stars appear.</p>
+  </div>
+</section>
+
+<section class="bleed top">
+  <div class="ph" data-photo="photos/firepit.jpg" data-scene="fire" data-label="Toasting marshmallows round the fire pit at dusk" style="--op:50% 60%"></div>
+  <div class="in">
     <div class="num" style="color:#f6a56f">Evening</div>
     <h2>Evenings round the fire pit</h2>
-    <p>Watch the sun go down over the flock from your private deck, then light the fire pit and stay out under the stars for as long as you like. Wood and kindling are provided, so just bring the marshmallows.</p>
+    <p>Once the sun has gone down, light the fire pit and stay out under the stars for as long as you like. Wood and kindling are provided, so just bring the marshmallows.</p>
   </div>
 </section>
 
@@ -370,7 +383,7 @@ footer h3{color:#fff;margin-bottom:8px}
   <div class="wrap">
     <h2 style="margin-bottom:12px">Lovely in every season</h2>
     <p class="soft">There is no wrong time to come. Each season brings something different to the farm.</p>
-    <div class="seasons"><figure class="season"><div class="simg"><video class="clip" muted loop playsinline preload="none" poster="photos/video-orchard.jpg" aria-label="Video: walking into the farm orchard"><source src="photos/video-orchard.mp4" type="video/mp4"></video></div><figcaption><span class="stag"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 27V15"/><path d="M16 15c-5 0-8-3-8-8 5 0 8 3 8 8zM16 18c4 0 7-2 7-7-4 0-7 2-7 7z"/></svg>Spring</span><b>Into the orchard</b><span class="soft">Blossom in the trees, birdsong in the hedgerows and the animals out grazing.</span></figcaption></figure><figure class="season"><div class="simg"><video class="clip" muted loop playsinline preload="none" poster="photos/video-hay.jpg" aria-label="Video: hay bales in the summer fields"><source src="photos/video-hay.mp4" type="video/mp4"></video></div><figcaption><span class="stag"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="16" cy="16" r="5"/><path d="M16 4v3M16 25v3M4 16h3M25 16h3M7.5 7.5l2 2M22.5 22.5l2 2M7.5 24.5l2-2M22.5 9.5l2-2"/></svg>Summer</span><b>Long golden evenings</b><span class="soft">Sunsets over the field from your deck, then the fire pit and the stars.</span></figcaption></figure><figure class="season"><div class="simg"><img src="photos/tour-woodburner.jpg" alt="Crisp walks, cosy nights" loading="lazy"></div><figcaption><span class="stag"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 28V18"/><path d="M16 18c-6-1-9-5-9-11 3 2 5 1 9-3 4 4 6 5 9 3 0 6-3 10-9 11z"/></svg>Autumn</span><b>Crisp walks, cosy nights</b><span class="soft">Westonbirt’s famous colours by day, logs on the woodburner by night.</span></figcaption></figure><figure class="season"><div class="simg"><img src="photos/winter.jpg" alt="Frost, fire and quiet" loading="lazy"></div><figcaption><span class="stag"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 5v22M6.5 10.5l19 11M6.5 21.5l19-11"/><path d="M13 7l3 3 3-3M13 25l3-3 3 3"/></svg>Winter</span><b>Frost, fire and quiet</b><span class="soft">Frosty morning walks, then back to a warm hut and a good book by the fire.</span></figcaption></figure></div>
+    <div class="seasons"><figure class="season"><div class="simg"><video class="clip" muted loop playsinline preload="none" poster="photos/video-orchard.jpg" aria-label="Video: walking into the farm orchard"><source src="photos/video-orchard.mp4" type="video/mp4"></video></div><figcaption><span class="stag"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 27V15"/><path d="M16 15c-5 0-8-3-8-8 5 0 8 3 8 8zM16 18c4 0 7-2 7-7-4 0-7 2-7 7z"/></svg>Spring</span><b>Into the orchard</b><span class="soft">Blossom in the trees, birdsong in the hedgerows and the animals out grazing.</span></figcaption></figure><figure class="season"><div class="simg"><video class="clip" muted loop playsinline preload="none" poster="photos/video-hay.jpg" aria-label="Video: hay bales in the summer fields"><source src="photos/video-hay.mp4" type="video/mp4"></video></div><figcaption><span class="stag"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="16" cy="16" r="5"/><path d="M16 4v3M16 25v3M4 16h3M25 16h3M7.5 7.5l2 2M22.5 22.5l2 2M7.5 24.5l2-2M22.5 9.5l2-2"/></svg>Summer</span><b>Long golden evenings</b><span class="soft">Sunsets over the field from your deck, then the fire pit and the stars.</span></figcaption></figure><figure class="season"><div class="simg"><video class="clip" muted loop playsinline preload="none" poster="photos/video-autumn.jpg" aria-label="Video: the woodburner lit inside the hut"><source src="photos/video-autumn.mp4" type="video/mp4"></video></div><figcaption><span class="stag"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 28V18"/><path d="M16 18c-6-1-9-5-9-11 3 2 5 1 9-3 4 4 6 5 9 3 0 6-3 10-9 11z"/></svg>Autumn</span><b>Crisp walks, cosy nights</b><span class="soft">Westonbirt’s famous colours by day, logs on the woodburner by night.</span></figcaption></figure><figure class="season"><div class="simg" style="position:relative"><img src="photos/winter.jpg" alt="Frost, fire and quiet" loading="lazy"><canvas class="snow" aria-hidden="true"></canvas></div><figcaption><span class="stag"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 5v22M6.5 10.5l19 11M6.5 21.5l19-11"/><path d="M13 7l3 3 3-3M13 25l3-3 3 3"/></svg>Winter</span><b>Frost, fire and quiet</b><span class="soft">Frosty morning walks, then back to a warm hut and a good book by the fire.</span></figcaption></figure></div>
   </div>
 </section>
 
@@ -611,7 +624,7 @@ const fill = el => {
   if (el.dataset.photo) {
     const img = new Image();
     img.alt = el.dataset.label;
-    img.onload = () => { el.appendChild(img); el.classList.add('has-photo'); if (el.dataset.video) { const v = document.createElement('video'); v.className = 'clip'; v.muted = true; v.loop = true; v.playsInline = true; v.preload = 'none'; v.poster = el.dataset.photo; v.setAttribute('aria-label', 'Video: ' + el.dataset.label); v.innerHTML = `<source src="${el.dataset.video}" type="video/mp4">`; el.appendChild(v); window.__clip && window.__clip(v); } };
+    img.onload = () => { el.appendChild(img); el.classList.add('has-photo'); if (el.dataset.video) { el.classList.add('has-video'); const v = document.createElement('video'); v.className = 'clip'; v.muted = true; v.loop = true; v.playsInline = true; v.preload = 'none'; v.poster = el.dataset.photo; v.setAttribute('aria-label', 'Video: ' + el.dataset.label); v.innerHTML = `<source src="${el.dataset.video}" type="video/mp4">`; el.appendChild(v); window.__clip && window.__clip(v); } };
     img.src = el.dataset.photo;
   }
 };
@@ -833,7 +846,7 @@ wire();
 })();</script>
 <script>(()=>{
 /* twinkling stars */
-const st=document.querySelector('.stars');if(st){let h='';for(let i=0;i<46;i++){const s=(Math.random()*2+1.2).toFixed(1);h+=`<i style="left:${(Math.random()*100).toFixed(1)}%;top:${(Math.random()*100).toFixed(1)}%;--s:${s}px;--d:${(2.5+Math.random()*4).toFixed(1)}s;--l:-${(Math.random()*6).toFixed(1)}s"></i>`}st.innerHTML=h}
+const st=document.querySelector('.bleed .stars');if(st){let h='';for(let i=0;i<46;i++){const s=(Math.random()*2+1.2).toFixed(1);h+=`<i style="left:${(Math.random()*100).toFixed(1)}%;top:${(Math.random()*100).toFixed(1)}%;--s:${s}px;--d:${(2.5+Math.random()*4).toFixed(1)}s;--l:-${(Math.random()*6).toFixed(1)}s"></i>`}st.innerHTML=h}
 const rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 /* gentle photo drift */
 if(!rm){const phs=[...document.querySelectorAll('.bleed .ph,.ch .ph')];let tk=0;const up=()=>{tk=0;const vh=innerHeight;for(const p of phs){const r=p.getBoundingClientRect();if(r.bottom<0||r.top>vh)continue;const k=((r.top+r.height/2)-vh/2)/(vh+r.height);const im=p.querySelector('img');if(im)im.style.setProperty('--py',(k*-0.1*r.height).toFixed(1)+'px')}};addEventListener('scroll',()=>{if(!tk){tk=1;requestAnimationFrame(up)}},{passive:true});addEventListener('load',up);setInterval(up,1500)}
@@ -849,16 +862,16 @@ const go=()=>prints.forEach((e,i)=>setTimeout(()=>e.classList.add('on'),rm?0:i*1
 if(rm||!('IntersectionObserver' in window))go();else{const io=new IntersectionObserver(es=>{if(es.some(x=>x.isIntersecting)){go();io.disconnect()}},{threshold:.4});io.observe(svg)}}
 })();</script>
 <script>(()=>{
-const cv=document.querySelector('canvas.snow');if(!cv)return;const sec=cv.parentElement,cx=cv.getContext('2d');
+document.querySelectorAll('canvas.snow').forEach(cv=>{const sec=cv.parentElement,cx=cv.getContext('2d');
 const rm=matchMedia('(prefers-reduced-motion:reduce)').matches;let W,H,D,fl=[],run=false,raf=0,last=0,T=0;
 /* soft feathered flake sprites: sharp-ish (far/mid) and out-of-focus (near) */
 const spr=(soft)=>{const c=document.createElement('canvas'),n=64;c.width=c.height=n;const g=c.getContext('2d'),r=g.createRadialGradient(n/2,n/2,0,n/2,n/2,n/2);
 if(soft){r.addColorStop(0,'rgba(255,255,255,.55)');r.addColorStop(.45,'rgba(255,255,255,.28)');r.addColorStop(1,'rgba(255,255,255,0)')}else{r.addColorStop(0,'rgba(255,255,255,1)');r.addColorStop(.35,'rgba(255,255,255,.85)');r.addColorStop(.7,'rgba(255,255,255,.25)');r.addColorStop(1,'rgba(255,255,255,0)')}
 g.fillStyle=r;g.fillRect(0,0,n,n);return c};const S0=spr(false),S1=spr(true);
 const mk=(y)=>{const u=Math.random();let L=u<.7?0:u<.95?1:2;/* 0 far, 1 mid, 2 near */
-const sz=[[1.2,2.6],[2.8,4.6],[9,18]][L],r=(sz[0]+Math.random()*(sz[1]-sz[0]))*D,sp=[18,34,70][L]*(.75+Math.random()*.5)*D;
+const k=sec.clientWidth<700?.9:1,sz=[[1.2,2.6],[2.8,4.6],[9,18]][L],r=(sz[0]+Math.random()*(sz[1]-sz[0]))*D*k,sp=[18,34,70][L]*(.75+Math.random()*.5)*D;
 return{L,x:Math.random()*W,y:y??Math.random()*H,r,v:sp,w:Math.random()*6.28,ws:.4+Math.random()*1.2,amp:(L+1)*(4+Math.random()*10)*D,a:[.35+Math.random()*.35,.6+Math.random()*.35,.28+Math.random()*.25][L],sx:1}};
-const size=()=>{D=Math.min(devicePixelRatio||1,2);W=cv.width=sec.clientWidth*D;H=cv.height=sec.clientHeight*D;const n=Math.round(Math.min(420,(sec.clientWidth*sec.clientHeight)/1150));fl=Array.from({length:n},()=>mk())};
+const size=()=>{D=Math.min(devicePixelRatio||1,2);W=cv.width=sec.clientWidth*D;H=cv.height=sec.clientHeight*D;const sm=sec.clientWidth<700,n=Math.round(Math.min(420,(sec.clientWidth*sec.clientHeight)/(sm?300:1150)));if(sm){cx.shadowColor='rgba(40,50,70,.35)';cx.shadowBlur=2*D}fl=Array.from({length:n},()=>mk())};
 const draw=(t)=>{const dt=Math.min(.05,(t-last)/1000||0);last=t;T+=dt;cx.clearRect(0,0,W,H);
 const wind=(Math.sin(T*.23)*.6+Math.sin(T*.71+1.3)*.4)*22*D; /* slow gusts */
 for(const f of fl){f.w+=f.ws*dt;f.y+=f.v*dt*(.85+.15*Math.sin(f.w*1.7));f.x+=(Math.sin(f.w)*f.amp*.9+wind*(.4+f.L*.45))*dt;
@@ -869,9 +882,19 @@ cx.globalAlpha=1;if(run)raf=requestAnimationFrame(draw)};
 size();addEventListener('resize',()=>{size();if(rm)draw(0)});
 if(rm){draw(0);return}
 new IntersectionObserver(es=>{const v=es[0].isIntersecting;if(v&&!run){run=true;last=performance.now();raf=requestAnimationFrame(draw)}else if(!v){run=false;cancelAnimationFrame(raf)}}).observe(sec);
+});
 })();</script>
-<script>(()=>{const vs=[...document.querySelectorAll('.season video.clip')];
-const rm=matchMedia('(prefers-reduced-motion:reduce)').matches;if(rm)return;
-const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){if(v.preload==='none'){v.preload='auto';v.load()}v.play().catch(()=>{})}else v.pause()}),{threshold:.35});vs.forEach(v=>io.observe(v));window.__clip=v=>io.observe(v);document.querySelectorAll('.ph video.clip').forEach(v=>io.observe(v))})();</script>
+<script>(()=>{const rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const load=v=>{if(v.dataset.ld)return;v.dataset.ld=1;v.preload='auto';v.load()};
+/* fade the video in only once frames are actually moving, so the poster never jumps */
+const prep=v=>{const s=v.closest('.simg');if(s&&v.poster)s.style.backgroundImage=`url("${v.poster}")`;
+v.addEventListener('playing',()=>requestAnimationFrame(()=>v.classList.add('on')),{once:true})};
+if(rm){document.querySelectorAll('video.clip').forEach(v=>v.classList.add('on'));window.__clip=v=>v.classList.add('on');return}
+/* start fetching well before the clip scrolls into view */
+const pre=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){load(e.target);pre.unobserve(e.target)}}),{rootMargin:'600px'});
+/* play slightly before it is on screen; pause quietly once it is fully off screen */
+const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){load(v);const go=()=>v.play().catch(()=>{});v.readyState>=3?go():v.addEventListener('canplay',go,{once:true})}else v.pause()}),{rootMargin:'120px 40px',threshold:0});
+const reg=v=>{prep(v);pre.observe(v);io.observe(v)};
+document.querySelectorAll('video.clip').forEach(reg);window.__clip=reg})();</script>
 </body>
 </html>
