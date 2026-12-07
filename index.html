@@ -154,7 +154,7 @@ textarea{min-height:110px;resize:vertical}
 .locals ul{list-style:none;padding:0;margin:0}
 .locals li{padding:12px 0;border-bottom:1px solid var(--line)}
 .locals li b{display:block}
-.locals li span{font-size:15px;color:var(--soft)}
+.locals li b a{color:inherit;text-decoration:underline;text-decoration-color:var(--fire);text-underline-offset:3px;text-decoration-thickness:2px}.locals li b a span{font-size:.8em;color:var(--fire)}.locals li>span{font-size:15px;color:var(--soft)}
 /* faq + footer */
 details{border-bottom:1px solid var(--line);padding:16px 0}
 summary{cursor:pointer;font-weight:700;list-style-position:outside}
@@ -652,17 +652,17 @@ const LOCALS = [
     ['Cirencester and Tetbury', 'Cotswold market towns. Coffee lovers: Naomi swears by Jacks and Rave in Cirencester.']
   ]],
   ['Pubs', [
-    ['The Wellesley Arms', 'Known locally as the Welly, walkable from the hut. Horse-trailer pizzas and steak nights.'],
-    ['The Somerford Arms', 'In Naomi\u2019s opinion, the best Sunday roast in the area. Book ahead at weekends.'],
-    ['The Langley Tap', 'A friendly village pub with local ales, in Kington Langley on the 4-mile walk from the farm.'],
-    ['Flying Monk Taproom', 'Award-winning beer brewed in a Cotswold stone barn near Malmesbury.']
+    ['The Wellesley Arms', 'Known locally as the Welly, walkable from the hut. Horse-trailer pizzas and steak nights.', 'https://www.thewellesleyarms.co.uk/'],
+    ['The Somerford Arms', 'In Naomi\u2019s opinion, the best Sunday roast in the area. Book ahead at weekends.', 'https://www.somerfordarms.com/'],
+    ['The Langley Tap', 'A friendly village pub with local ales, in Kington Langley on the 4-mile walk from the farm.', 'https://www.langleytap.co.uk/'],
+    ['Flying Monk Taproom', 'Award-winning beer brewed in a Cotswold stone barn near Malmesbury.', 'https://flyingmonkbrewery.com/']
   ]],
   ['Farm shops', [
-    ['Allington Farm Shop', 'Local produce and a caf\u00e9 for breakfast, cake or supplies for the hut.'],
-    ['Burton Farm Shop', 'Just outside Chippenham: artisan food, picnic supplies and coffee.']
+    ['Allington Farm Shop', 'Local produce and a caf\u00e9 for breakfast, cake or supplies for the hut.', 'https://www.allingtonfarmshop.co.uk/'],
+    ['Burton Farm Shop', 'Just outside Chippenham: artisan food, picnic supplies and coffee.', 'https://burtonfarmshop.com/']
   ]]
 ];
-document.getElementById('locals').innerHTML = LOCALS.map(([h, xs]) => `<div><h3>${h}</h3><ul>${xs.map(([a, b]) => `<li><b>${a}</b><span>${b}</span></li>`).join('')}</ul></div>`).join('');
+document.getElementById('locals').innerHTML = LOCALS.map(([h, xs]) => `<div><h3>${h}</h3><ul>${xs.map(([a, b, u]) => `<li><b>${u ? `<a href="${u}" target="_blank" rel="noopener">${a} <span aria-hidden="true">↗</span></a>` : a}</b><span>${b}</span></li>`).join('')}</ul></div>`).join('');
 const DIST = [['Walk from the door via Kington Langley', '4-mile loop'], ['Castle Combe', 'about 15 min'], ['Biddestone duck pond', 'about 15 min'], ['Chippenham', 'about 10 min'], ['Malmesbury', 'about 15 min'], ['Westonbirt Arboretum', 'about 25 min'], ['Bath', 'about 30 min'], ['Cirencester and the Cotswolds', 'about 30 min']];
 document.getElementById('dist').innerHTML = DIST.map(([a, b]) => `<li><b>${a}</b><span>${b}</span></li>`).join('');
 const FAQ = [
