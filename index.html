@@ -245,6 +245,8 @@ footer h3{color:#fff;margin-bottom:8px}
 @keyframes hopY{0%,100%{transform:translateY(0) scaleY(.92)}45%{transform:translateY(-42%) scaleY(1.05) rotate(-6deg)}}
 @media(prefers-reduced-motion:reduce){.meadow .sw{animation:none}.meadow .rabbit{display:none}}
 .crest-badge .badge-vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:50%;z-index:1}
+.hill.down:has(+ .everow){margin-bottom:calc(-1 * clamp(26px,4vw,54px));z-index:3}.everow{display:flex;flex-direction:column}.everow>.dusk{order:1}.everow>.eve-inside{order:2}.everow>.top{order:3}
+.bleed.dusk::after{background:linear-gradient(to top,rgba(6,8,14,.82) 0%,rgba(6,8,14,.62) 30%,rgba(6,8,14,.25) 58%,rgba(6,8,14,0) 80%)}
 .bleed.dusk .stars{inset:0 0 64% 0;-webkit-mask:linear-gradient(#000 55%,transparent);mask:linear-gradient(#000 55%,transparent)}
 </style>
 </head>
@@ -299,7 +301,8 @@ footer h3{color:#fff;margin-bottom:8px}
   </div>
 </section>
 
-<section class="band">
+<div class="everow">
+<section class="band eve-inside">
   <div class="wrap ch">
     <div class="ph reveal" data-photo="photos/inside.jpg" data-scene="inside" data-label="Inside the hut: bed and woodburner"></div>
     <div>
@@ -330,6 +333,7 @@ footer h3{color:#fff;margin-bottom:8px}
     <p>Once the sun has gone down, light the fire pit and stay out under the stars for as long as you like. Wood and kindling are provided, so just bring the marshmallows.</p>
   </div>
 </section>
+</div>
 
 <section class="band" id="tour">
   <div class="wrap">
