@@ -78,6 +78,9 @@ img{max-width:100%;display:block}
 .num{font:600 15px Figtree,sans-serif;color:var(--fire2);margin-bottom:14px}
 .green .num{color:#f6a56f}
 .ch h2{margin-bottom:18px}
+.ch .ph.tall{aspect-ratio:3/4}
+.ch .ph.tall>img{transform:none!important;object-position:50% 50%}
+@media(min-width:821px){.ch .ph.tall{height:min(82vh,780px);width:auto;max-width:100%;justify-self:center}}
 @media(max-width:820px){.ch,.ch.flip{grid-template-columns:minmax(0,1fr)}.ch.flip .ph{order:0}}
 
 /* full-bleed interlude */
@@ -279,7 +282,7 @@ footer h3{color:#fff;margin-bottom:8px}
 <main>
 <section class="band" id="stay">
   <div class="wrap ch">
-    <div class="ph reveal" data-photo="photos/morning.jpg" data-scene="coffee" data-label="Morning view from the hut window"></div>
+    <div class="ph reveal tall" data-photo="photos/morning.jpg" data-scene="coffee" data-label="Morning view from the hut window"></div>
     <div>
       <div class="num">Morning</div>
       <h2>Wake slowly, coffee in hand</h2>
